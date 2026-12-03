@@ -10,7 +10,9 @@ use_directory_urls: true
 theme:
   name: material
   language: pt-BR
-  font: false
+  font:
+    text: Poppins
+    code: JetBrains Mono
   logo: assets/logo.svg
   favicon: assets/logo.svg
   icon:

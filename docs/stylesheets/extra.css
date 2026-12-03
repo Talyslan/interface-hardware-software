@@ -20,10 +20,6 @@
   --hero-dot: rgba(255, 255, 255, .05);
 }
 
-body {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-}
-
 .md-typeset {
   font-size: .78rem;
   line-height: 1.75;
