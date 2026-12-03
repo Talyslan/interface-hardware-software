@@ -11,21 +11,22 @@ theme:
   name: material
   language: pt-BR
   font: false
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
   icon:
-    logo: material/chip
     repo: fontawesome/brands/github
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: teal
-      accent: amber
+      primary: black
+      accent: cyan
       toggle:
         icon: material/weather-night
         name: Modo escuro
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: teal
-      accent: amber
+      primary: black
+      accent: cyan
       toggle:
         icon: material/weather-sunny
         name: Modo claro
@@ -69,6 +70,7 @@ nav:
       - "Unidade 9": revisao/u9-otimizacao.md
       - "Apêndice A": revisao/apendice-a-y86.md
       - "Apêndice B": revisao/apendice-b-python-c.md
+  - Créditos: creditos.md
   - Consulta:
       - Glossário: unidades/glossario.md
       - Referências: unidades/referencias.md
@@ -116,4 +118,4 @@ extra:
       name: Material original
   generator: false
 
-copyright: Conteúdo original de Leo Fernandes (IFAL) · versão de estudo gerada a partir do site oficial
+copyright: "Material original: Leo Fernandes (IFAL) · Readaptação e exercícios resolvidos: Talyslan"

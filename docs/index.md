@@ -1,8 +1,10 @@
 <div class="hero" markdown>
 
+<span class="eyebrow">Edição de estudo · IFAL</span>
+
 # Interface Hardware/Software
 
-Material de estudo de **Linguagem de Programação** (LNPG) — Bacharelado em Sistemas de Informação, IFAL Campus Maceió. Do bit ao código: como um programa em C vira instruções de máquina, como a memória funciona e por que isso muda a forma de escrever software.
+Do bit ao código: como um programa em C vira instruções de máquina, como a memória se organiza e por que entender isso muda a forma de programar. Texto próprio, exercícios resolvidos e revisão por unidade.
 
 [Começar pela Unidade 0](unidades/unidade-0-introducao.md){ .md-button .md-button--primary }
 [Revisão rápida](revisao/index.md){ .md-button }
@@ -17,7 +19,7 @@ Material de estudo de **Linguagem de Programação** (LNPG) — Bacharelado em S
 
     ---
 
-    Introdução, abstração e ferramentas: do código-fonte ao processo.
+    Do texto ao processo: tradução, carga e ciclo da CPU.
 
     [:octicons-arrow-right-24: Estudar](unidades/unidade-0-introducao.md)
 
@@ -25,7 +27,7 @@ Material de estudo de **Linguagem de Programação** (LNPG) — Bacharelado em S
 
     ---
 
-    Representação de dados: bits, complemento de dois, IEEE 754.
+    O mesmo byte, três leituras: inteiros, complemento de dois e IEEE 754.
 
     [:octicons-arrow-right-24: Estudar](unidades/unidade-1-representacao.md)
 
@@ -33,7 +35,7 @@ Material de estudo de **Linguagem de Programação** (LNPG) — Bacharelado em S
 
     ---
 
-    C — fundamentos: tipos, operadores, `printf`/`scanf`.
+    C sem sustos: tipos, operadores, entrada e saída.
 
     [:octicons-arrow-right-24: Estudar](unidades/unidade-2-c-fundamentos.md)
 
@@ -41,7 +43,7 @@ Material de estudo de **Linguagem de Programação** (LNPG) — Bacharelado em S
 
     ---
 
-    Estruturas de controle: condições, laços e saltos.
+    Decidir e repetir: condicionais, laços e saltos.
 
     [:octicons-arrow-right-24: Estudar](unidades/unidade-3-controle.md)
 
@@ -49,7 +51,7 @@ Material de estudo de **Linguagem de Programação** (LNPG) — Bacharelado em S
 
     ---
 
-    Modularização e a pilha: funções, recursão, `call`/`ret`.
+    Funções e a pilha: quadros, recursão e `call`/`ret`.
 
     [:octicons-arrow-right-24: Estudar](unidades/unidade-4-modularizacao-pilha.md)
 
@@ -57,7 +59,7 @@ Material de estudo de **Linguagem de Programação** (LNPG) — Bacharelado em S
 
     ---
 
-    Ponteiros e arrays: endereços, aritmética e strings.
+    Arrays, strings e ponteiros: `v[i]` é `*(v+i)`.
 
     [:octicons-arrow-right-24: Estudar](unidades/unidade-5-ponteiros-arrays.md)
 
@@ -65,7 +67,7 @@ Material de estudo de **Linguagem de Programação** (LNPG) — Bacharelado em S
 
     ---
 
-    Escopo e tempo de vida: pilha, heap e `malloc`/`free`.
+    Onde cada variável vive: escopo, `static`, heap e `malloc`.
 
     [:octicons-arrow-right-24: Estudar](unidades/unidade-6-escopo-tempo-vida.md)
 
@@ -73,7 +75,7 @@ Material de estudo de **Linguagem de Programação** (LNPG) — Bacharelado em S
 
     ---
 
-    Tipos do usuário: `struct`, `union`, `enum` e alinhamento.
+    Tipos feitos por você: `struct`, `union`, `enum` e padding.
 
     [:octicons-arrow-right-24: Estudar](unidades/unidade-7-tipos-usuario.md)
 
@@ -81,7 +83,7 @@ Material de estudo de **Linguagem de Programação** (LNPG) — Bacharelado em S
 
     ---
 
-    SO e hierarquia de memória: localidade, caches, memória virtual.
+    Memória em camadas: localidade, caches e memória virtual.
 
     [:octicons-arrow-right-24: Estudar](unidades/unidade-8-so-memoria.md)
 
@@ -89,7 +91,7 @@ Material de estudo de **Linguagem de Programação** (LNPG) — Bacharelado em S
 
     ---
 
-    Otimização de desempenho: medir, code motion, ILP.
+    Fazer o programa voar: medir, code motion e ILP.
 
     [:octicons-arrow-right-24: Estudar](unidades/unidade-9-otimizacao.md)
 
@@ -97,15 +99,15 @@ Material de estudo de **Linguagem de Programação** (LNPG) — Bacharelado em S
 
     ---
 
-    Arquitetura de processador (Y86-64) e pipelining.
+    Por dentro do processador: Y86-64 e pipelining.
 
     [:octicons-arrow-right-24: Estudar](unidades/apendice-a-y86.md)
 
--   :fontawesome-brands-python:{ .lg .middle } **Apêndice B**
+-   :material-language-python:{ .lg .middle } **Apêndice B**
 
     ---
 
-    Python e C: um comparativo para quem vem do Python.
+    De Python para C sem traumas.
 
     [:octicons-arrow-right-24: Estudar](unidades/apendice-b-python-c.md)
 
@@ -114,22 +116,22 @@ Material de estudo de **Linguagem de Programação** (LNPG) — Bacharelado em S
 ## Como estudar
 
 1. **Leia a unidade** na ordem da trilha — cada uma usa a anterior como base.
-2. **Confira o resumo** de revisão ao final, e use as perguntas-relâmpago para se testar.
-3. **Faça os exercícios** da unidade; o desafio costuma ser o que cai na prova.
+2. **Resolva os exercícios** antes de abrir as respostas; depois compare a explicação, não só o resultado.
+3. **Use o resumo** da unidade para revisar o que as questões cobram.
 4. **Volte ao glossário** quando um termo não estiver claro.
 
-!!! tip "Atalhos úteis"
-    Use a **busca** no topo (ou `/`) para achar qualquer termo; o botão de **tema** alterna claro/escuro; e o **índice lateral** mostra as seções da página.
+!!! tip "Atalhos"
+    Busque qualquer termo com `/`, alterne o tema no botão do topo e use o índice lateral para pular entre seções.
 
 ## Também disponível
 
 <div class="grid cards" markdown>
 
--   :material-notebook-check-outline:{ .lg .middle } **Resumos de revisão**
+-   :material-notebook-check-outline:{ .lg .middle } **Revisão por unidade**
 
     ---
 
-    Uma página por unidade, com tabelas, pegadinhas de prova e perguntas-relâmpago.
+    12 resumos com conceitos, pegadinhas e o que as questões cobram.
 
     [:octicons-arrow-right-24: Revisar](revisao/index.md)
 
@@ -137,7 +139,7 @@ Material de estudo de **Linguagem de Programação** (LNPG) — Bacharelado em S
 
     ---
 
-    Os principais termos do material, de *abstração* a *variável*.
+    Os principais termos, de abstração a von Neumann.
 
     [:octicons-arrow-right-24: Consultar](unidades/glossario.md)
 
@@ -145,7 +147,7 @@ Material de estudo de **Linguagem de Programação** (LNPG) — Bacharelado em S
 
     ---
 
-    CSAPP, Backes, Monteiro, Sebesta — e o mapa CSAPP → unidades.
+    CSAPP, Backes, Monteiro, Sebesta e o mapa para as unidades.
 
     [:octicons-arrow-right-24: Consultar](unidades/referencias.md)
 
@@ -153,5 +155,7 @@ Material de estudo de **Linguagem de Programação** (LNPG) — Bacharelado em S
 
 ---
 
-!!! info "Sobre esta versão"
-    Este site é uma **versão de estudo** gerada a partir do material original de [Leo Fernandes (IFAL)](https://leofernandesmo.github.io/hwsw-material/). O conteúdo textual, os exercícios e os diagramas foram preservados; as animações interativas e os podcasts originais permanecem apenas no site oficial.
+!!! info "Créditos"
+    **Conteúdo original:** Prof. Leo Fernandes, PhD (IFAL) — [material oficial](https://leofernandesmo.github.io/hwsw-material/).
+    **Readaptação, exercícios resolvidos e site:** [Talyslan](https://github.com/Talyslan).
+    Detalhes em [Créditos](creditos.md).

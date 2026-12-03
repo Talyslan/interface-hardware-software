@@ -1,16 +1,23 @@
-/* ---------- Base ---------- */
+/* ==========================================================================
+   Identidade visual — Interface H/S (edição de estudo)
+   ========================================================================== */
+
 :root {
-  --hero-1: #0b3d4a;
-  --hero-2: #0f766e;
-  --hero-3: #155e75;
-  --card-border: rgba(0, 0, 0, .08);
+  --brand-ink: #0b1220;
+  --brand-ink-2: #13233b;
+  --brand-accent: #0e7490;
+  --brand-accent-soft: #22d3ee;
+  --brand-surface: #f6f8fa;
+  --brand-line: rgba(15, 23, 42, .10);
+  --hero-dot: rgba(255, 255, 255, .07);
 }
 
 [data-md-color-scheme="slate"] {
-  --hero-1: #062a33;
-  --hero-2: #0f4f4a;
-  --hero-3: #0b3a4a;
-  --card-border: rgba(255, 255, 255, .10);
+  --brand-accent: #67e8f9;
+  --brand-accent-soft: #22d3ee;
+  --brand-surface: #0f172a;
+  --brand-line: rgba(148, 163, 184, .18);
+  --hero-dot: rgba(255, 255, 255, .05);
 }
 
 body {
@@ -22,113 +29,236 @@ body {
   line-height: 1.75;
 }
 
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  font-weight: 750;
+  letter-spacing: -.012em;
+}
+
 .md-typeset h1 {
-  font-weight: 800;
-  letter-spacing: -.015em;
+  font-size: 1.75rem;
 }
 
+/* Filete de acento nos títulos de seção */
 .md-typeset h2 {
-  font-weight: 700;
-  margin-top: 2.2em;
+  margin-top: 2.4em;
+  padding-left: .6rem;
+  border-left: 3px solid var(--brand-accent-soft);
 }
 
+.md-typeset a {
+  text-decoration-thickness: .06em;
+  text-underline-offset: .18em;
+}
+
+/* Tabelas e código */
 .md-typeset table:not([class]) {
   font-size: .72rem;
 }
 
 .md-typeset table:not([class]) th {
   white-space: nowrap;
+  background: var(--brand-surface);
 }
 
-/* ---------- Hero ---------- */
+.md-typeset pre > code {
+  border-radius: .5rem;
+}
+
+/* ==========================================================================
+   Capa
+   ========================================================================== */
+
 .hero {
-  margin: 0 0 2rem;
-  padding: 2.4rem 1.6rem;
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 2.2rem;
+  padding: 2.6rem 1.9rem;
   border-radius: 1rem;
   color: #fff;
   background:
-    radial-gradient(1200px 400px at 10% -20%, rgba(255, 255, 255, .18), transparent 60%),
-    linear-gradient(135deg, var(--hero-1), var(--hero-2) 55%, var(--hero-3));
-  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, .55);
+    radial-gradient(900px 300px at 85% -10%, rgba(34, 211, 238, .22), transparent 60%),
+    radial-gradient(700px 260px at 0% 110%, rgba(34, 211, 238, .10), transparent 55%),
+    linear-gradient(140deg, var(--brand-ink), var(--brand-ink-2));
+  border: 1px solid rgba(34, 211, 238, .18);
+  box-shadow: 0 24px 50px -30px rgba(2, 6, 23, .75);
+}
+
+/* grade de pontos sutil */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--hero-dot) 1px, transparent 1px);
+  background-size: 18px 18px;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+  pointer-events: none;
+}
+
+.hero > * {
+  position: relative;
+}
+
+.hero .eyebrow {
+  display: inline-block;
+  margin-bottom: .8rem;
+  padding: .18rem .55rem;
+  border: 1px solid rgba(34, 211, 238, .45);
+  border-radius: 999px;
+  color: var(--brand-accent-soft);
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
 }
 
 .hero h1 {
-  margin: 0 0 .4rem;
-  font-size: 1.9rem;
-  line-height: 1.15;
+  margin: 0 0 .5rem;
+  font-size: 2rem;
+  line-height: 1.1;
   color: #fff;
 }
 
 .hero p {
   margin: 0;
-  max-width: 44rem;
-  color: rgba(255, 255, 255, .88);
+  max-width: 42rem;
+  color: rgba(226, 232, 240, .9);
   font-size: .82rem;
 }
 
 .hero .md-button {
-  margin: .9rem .5rem 0 0;
+  margin: 1rem .5rem 0 0;
 }
 
 .hero .md-button--primary {
-  color: #0b3d4a;
-  background: #fff;
-  border-color: #fff;
+  color: var(--brand-ink);
+  background: var(--brand-accent-soft);
+  border-color: var(--brand-accent-soft);
 }
 
 .hero .md-button:not(.md-button--primary) {
-  color: #fff;
-  border-color: rgba(255, 255, 255, .55);
+  color: #e2e8f0;
+  border-color: rgba(226, 232, 240, .45);
 }
 
 .hero .md-button:not(.md-button--primary):hover {
-  background: rgba(255, 255, 255, .12);
+  background: rgba(255, 255, 255, .08);
   border-color: #fff;
 }
 
-/* ---------- Cards ---------- */
+/* ==========================================================================
+   Cards
+   ========================================================================== */
+
 .md-typeset .grid.cards > ul > li {
   border-radius: .8rem;
-  border: 1px solid var(--card-border);
+  border: 1px solid var(--brand-line);
   padding: 1rem 1.1rem;
+  background: var(--brand-surface);
   transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
 
 .md-typeset .grid.cards > ul > li:hover {
   transform: translateY(-2px);
-  border-color: var(--md-primary-fg-color);
-  box-shadow: 0 14px 28px -18px rgba(0, 0, 0, .35);
+  border-color: var(--brand-accent-soft);
+  box-shadow: 0 16px 30px -22px rgba(2, 6, 23, .6);
 }
 
 .md-typeset .grid.cards > ul > li > hr {
   margin: .55rem 0;
 }
 
-/* ---------- Ajustes mobile ---------- */
+/* ==========================================================================
+   Respostas dos exercícios (dropdown)
+   ========================================================================== */
+
+.md-typeset details.resposta {
+  margin: .55rem 0 1.1rem;
+  padding: .1rem .9rem .1rem .9rem;
+  border: 1px solid var(--brand-line);
+  border-left: 3px solid var(--brand-accent-soft);
+  border-radius: .55rem;
+  background: var(--brand-surface);
+  box-shadow: none;
+}
+
+.md-typeset details.resposta > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: .6rem .2rem .6rem 2.1rem;
+  color: var(--brand-accent);
+  background: transparent;
+  font-weight: 700;
+  user-select: none;
+}
+
+.md-typeset details.resposta > summary::-webkit-details-marker {
+  display: none;
+}
+
+.md-typeset details.resposta > summary::before {
+  content: "+" !important;
+  display: inline-block;
+  top: 50% !important;
+  left: .85rem !important;
+  transform: translateY(-50%);
+  width: 1.1em;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 800;
+  background: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  color: var(--brand-accent);
+}
+
+.md-typeset details.resposta[open] > summary::before {
+  content: "−" !important;
+}
+
+.md-typeset details.resposta[open] {
+  border-left-color: var(--brand-accent);
+}
+
+.md-typeset details.resposta p:last-child {
+  margin-bottom: .8rem;
+}
+
+/* ==========================================================================
+   Ajustes mobile
+   ========================================================================== */
+
 @media screen and (max-width: 44.9375em) {
   .hero {
-    padding: 1.6rem 1.1rem;
+    padding: 1.7rem 1.15rem;
     border-radius: .8rem;
   }
   .hero h1 {
-    font-size: 1.45rem;
+    font-size: 1.5rem;
+  }
+  .hero p {
+    font-size: .76rem;
   }
   .md-typeset {
-    font-size: .74rem;
+    font-size: .75rem;
     line-height: 1.7;
+  }
+  .md-typeset h1 {
+    font-size: 1.45rem;
+  }
+  .md-typeset h2 {
+    padding-left: .45rem;
   }
   .md-typeset table:not([class]) {
     font-size: .68rem;
   }
 }
 
-/* ---------- Mermaid ---------- */
-.mermaid {
-  text-align: center;
-  margin: 1.2rem 0;
-}
+/* ==========================================================================
+   Fórmulas longas
+   ========================================================================== */
 
-/* ---------- Fórmulas longas no celular ---------- */
 .md-typeset mjx-container[jax="CHTML"][display="true"] {
   max-width: 100%;
   overflow-x: auto;
@@ -138,4 +268,9 @@ body {
 
 .md-typeset mjx-container {
   max-width: 100%;
+}
+
+.mermaid {
+  text-align: center;
+  margin: 1.2rem 0;
 }

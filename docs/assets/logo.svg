@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Interface Hardware/Software">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#111f33"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="url(#bg)" stroke="#22d3ee" stroke-width="2.5"/>
+  <!-- trilhas de circuito -->
+  <path d="M18 20v24M33 20v24M18 32h15" fill="none" stroke="#22d3ee" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M33 24h8v-6M33 32h10M33 40h8v6" fill="none" stroke="#67e8f9" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="41" cy="18" r="2.2" fill="#67e8f9"/>
+  <circle cx="43" cy="32" r="2.2" fill="#67e8f9"/>
+  <circle cx="41" cy="46" r="2.2" fill="#67e8f9"/>
+  <!-- pinos -->
+  <path d="M12 22h-5M12 32h-5M12 42h-5M33 12v-5M33 52v5" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+</svg>

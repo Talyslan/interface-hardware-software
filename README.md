@@ -1,8 +1,35 @@
-# Interface Hardware/Software — site de estudo
+# Interface Hardware/Software — edição de estudo
 
-🌐 **Site publicado:** <https://talyslan.github.io/review-interface-hardware-software/>
+Site de estudo da disciplina **Linguagem de Programação (LNPG)** do IFAL, Campus Maceió: do bit ao código, passando por C, memória, pilha e otimização. O material cobre as unidades 0 a 9 e os apêndices A e B, com exercícios resolvidos e resumos de revisão.
 
-Versão navegável do material de **Linguagem de Programação (LNPG / IFAL)**, gerada a partir do site original de Leo Fernandes. Inclui as 10 unidades, os 2 apêndices, glossário, referências e 12 resumos de revisão.
+**Site:** https://talyslan.github.io/review-interface-hardware-software/
+
+## Sobre
+
+Este projeto é uma **readaptação** do material didático do Prof. Leo Fernandes (IFAL), com:
+
+- texto reorganizado e reescrito em linguagem própria;
+- todos os exercícios com **respostas explicadas** em seções expansíveis;
+- uma página de resumo por unidade, com foco no que as questões cobram;
+- navegação, busca, modo claro/escuro e layout responsivo para celular.
+
+O conteúdo original e a autoria intelectual são do professor. A readaptação, os exercícios resolvidos e o site são de Talyslan.
+
+## Conteúdo
+
+| Seção | Descrição |
+|---|---|
+| Unidades 0–9 | Introdução, representação de dados, C, controle, funções/pilha, ponteiros, escopo, tipos do usuário, memória/SO e otimização |
+| Apêndices A e B | Arquitetura Y86-64 e comparativo Python × C |
+| Revisão | 12 resumos, um por unidade/apêndice |
+| Consulta | Glossário e referências |
+
+## Tecnologia
+
+- [MkDocs](https://www.mkdocs.org/) + [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/)
+- Python 3 para geração das páginas
+- Mermaid para diagramas e MathJax para fórmulas
+- GitHub Actions + GitHub Pages para publicação
 
 ## Rodar localmente
 
@@ -10,55 +37,38 @@ Versão navegável do material de **Linguagem de Programação (LNPG / IFAL)**, 
 python3 -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python3 tools/build_docs.py    # copia/limpa os Markdown para docs/
+
+python3 tools/build_docs.py    # gera docs/ a partir de conteudo/ e resumos/
 mkdocs serve                   # http://127.0.0.1:8000
 ```
 
-Para gerar o site estático: `mkdocs build` (a saída vai para `site/`).
+Para gerar o site estático:
 
-## Publicar (opções gratuitas)
-
-### 1. Netlify Drop — mais rápido, sem git
-
-1. Gere o site: `mkdocs build`.
-2. Abra <https://app.netlify.com/drop>.
-3. Arraste a pasta `site/` para a página.
-4. Em segundos você recebe uma URL tipo `https://nome-aleatorio.netlify.app`.
-5. Crie uma conta gratuita para manter o site e poder trocar o nome/subdomínio.
-
-### 2. GitHub Pages — recomendado (URL estável e atualização automática)
-
-1. Crie um repositório no GitHub (pode ser público) e envie este projeto:
-   ```bash
-   git init
-   git add .
-   git commit -m "site de estudo"
-   git branch -M main
-   git remote add origin https://github.com/SEU-USUARIO/studar-ne-fio.git
-   git push -u origin main
-   ```
-2. No repositório: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. O workflow `.github/workflows/deploy-site.yml` roda sozinho a cada `push` na `main`.
-4. A URL fica `https://SEU-USUARIO.github.io/studar-ne-fio/`.
-5. Ajuste `site_url` no `mkdocs.yml` para essa URL (melhora canonical/sitemap).
-
-### 3. Cloudflare Pages / Vercel
-
-Conecte o repositório, use como comando de build `pip install -r requirements.txt && python3 tools/build_docs.py && mkdocs build` e diretório de saída `site`.
+```bash
+mkdocs build                   # saída em site/
+```
 
 ## Estrutura
 
 ```
-unidades/            material completo em Markdown (fonte)
-resumos/             1 página de revisão por unidade
-estudo/              material fatiado para colar no ChatGPT
-tools/build_docs.py  gera docs/ a partir de unidades/ e resumos/
-docs/                conteúdo do site (gerado + página inicial e estilos)
-mkdocs.yml           configuração do site (tema, menu, plugins)
-site/                site estático gerado (não versionar)
+conteudo/           texto das unidades e apêndices (fonte da edição)
+resumos/            resumos de revisão por unidade
+estudo/             material fatiado para colar no ChatGPT (local, não versionado)
+docs/               conteúdo do site (gerado + página inicial, estilos e logo)
+tools/build_docs.py gera docs/unidades e docs/revisao
+mkdocs.yml          configuração do site
 ```
+
+## Atualizar o conteúdo
+
+1. Edite os arquivos em `conteudo/` ou `resumos/`.
+2. Rode `python3 tools/build_docs.py`.
+3. Faça commit e push — o workflow publica automaticamente.
 
 ## Créditos
 
-Conteúdo original: **Leo Fernandes, PhD** — IFAL, Campus Maceió.
-Material oficial: <https://leofernandesmo.github.io/hwsw-material/>
+- **Material original:** Prof. Leo Fernandes, PhD — IFAL, Campus Maceió ([site oficial](https://leofernandesmo.github.io/hwsw-material/)).
+- **Readaptação, exercícios resolvidos e site:** [Talyslan](https://github.com/Talyslan).
+- **Referência acadêmica:** Bryant & O'Hallaron, *Computer Systems: A Programmer's Perspective* (CSAPP); apoio em Backes, Monteiro e Sebesta.
+
+Consulte a página [Créditos](https://talyslan.github.io/review-interface-hardware-software/creditos/) para detalhes.
