@@ -1,80 +1,59 @@
 # Unidade 6 — Escopo e tempo de vida (revisão)
 
-## Ideia central
-**Escopo** = onde a variável é visível. **Tempo de vida** = por quanto tempo ela existe. São propriedades independentes, ligadas às **regiões de memória**.
+## Explicando sem pressa
 
-## Escopo
-- **Global**: fora de todas as funções; visível no programa todo.
-- **Local**: dentro de um bloco `{ }`; visível só ali.
-- **Sombreamento** (*shadowing*): a variável mais interna oculta a de mesmo nome mais externa.
+Toda variável tem duas histórias independentes: **onde ela pode ser usada** (escopo) e **por quanto tempo ela existe** (tempo de vida). Uma variável pode ser visível só dentro de uma função e, ainda assim, continuar existindo entre chamadas — é o caso das `static` locais.
 
-```c
-int x = 1;
-int main(void) {
-    int x = 2;
-    { int x = 3; printf("%d", x); } // 3
-    printf("%d", x);                // 2
-}
-```
-Evite globais: qualquer parte altera, dificulta manutenção e ocupa memória o tempo todo.
+Essas histórias estão ligadas às regiões da memória. Variáveis locais comuns vivem na **pilha** e morrem quando a função retorna. Globais e `static` vivem nos **dados estáticos** e duram o programa inteiro. Blocos de `malloc` vivem no **heap** e duram até você chamar `free`.
 
-## Classes de armazenamento
-| Classe | Efeito |
-|---|---|
-| `auto` | padrão das locais (pilha) |
-| `static` | duração estática; numa local, **preserva o valor** entre chamadas |
-| `register` | sugere registrador (dica; pouco usada) |
-| `extern` | definida em outro arquivo (ligação) |
+## Conceitos essenciais
 
-```c
-void conta(void) { static int n = 0; n++; printf("%d ", n); }
-// conta(); conta(); conta(); -> 1 2 3
-```
+**Escopo global e local.** Global é declarada fora de funções e visível em todo o arquivo. Local é declarada dentro de um bloco e visível só ali.
 
-## Regiões e durações
-| Região | Guarda | Duração |
-|---|---|---|
-| **Pilha** (cresce ↓) | locais e quadros | **automática** |
-| **Heap** (cresce ↑) | `malloc`/`free` | **dinâmica** |
-| **Dados estáticos** | globais e `static` | **estática** |
-| **Código** | instruções | fixa |
+**Sombreamento.** Quando um nome interno repete um externo, o interno oculta o outro. Não é erro, mas confunde; evite reutilizar nomes.
 
-## Alocação dinâmica
-Funções de `<stdlib.h>`:
-- `sizeof(tipo)` → tamanho em bytes;
-- `malloc(n)` → `n` bytes ou `NULL`;
-- `calloc(n, tam)` → `n` elementos, **zerados**;
-- `realloc(p, n)` → redimensiona;
-- `free(p)` → libera.
+**Classes de armazenamento.** `auto` é o padrão das locais. `static` dá duração estática: numa local, o valor sobrevive entre chamadas. `register` é apenas uma sugestão. `extern` indica que a definição está em outro arquivo.
 
-```c
-int *v = malloc(n * sizeof(int));
-if (v == NULL) return 1;   // SEMPRE teste
-for (int i = 0; i < n; i++) v[i] = i + 1;
-free(v);
-```
-O ponteiro do `malloc` é usado como array (`v[i]`).
+**Regiões.** Pilha (locais e quadros, cresce para baixo), heap (alocação dinâmica, cresce para cima), dados estáticos (globais e `static`) e código (instruções). Pilha e heap crescem em sentidos opostos para compartilhar o espaço livre.
 
-## Perigos
-- **Vazamento** (*leak*): perder o ponteiro sem `free` → bloco ocupado e inacessível.
-- **Ponteiro pendurado**: usar depois do `free`.
-- **Double free**: liberar duas vezes.
-- Regra de ouro: **para cada `malloc`, um `free`**.
+**Alocação dinâmica.** `malloc(n)` reserva `n` bytes sem zerar; `calloc` zera; `realloc` redimensiona; `free` devolve. O retorno de `malloc` é `void *`, um ponteiro genérico. Sempre teste se veio `NULL`.
 
-## Pegadinhas de prova
-- `static` local não é global: escopo continua local, mas o valor sobrevive.
-- Heap **não** é liberado sozinho ao fim da função (diferente da pilha).
-- `malloc` não zera memória; `calloc` zera.
-- Escopo ≠ tempo de vida: uma global pode não ser visível em outro arquivo sem `extern`.
+**Vazamento e ponteiro pendurado.** Se você perde a referência de um bloco sem liberar, ele fica ocupado e inacessível: vazamento. Se usa um ponteiro depois do `free`, o comportamento é indefinido. Regra prática: um `malloc`, um `free`.
+
+## Erros comuns
+
+- Achar que `static` local vira global: o escopo continua local.
+- Achar que a pilha libera o heap ao sair da função.
+- Usar `malloc` sem testar `NULL`.
+- Esquecer o `free` em todos os caminhos de saída.
+- Liberar duas vezes o mesmo bloco.
 
 ## O que as questões cobram
 
-- **Q1–Q3:** distinguir escopo de tempo de vida, prever sombreamento e justificar evitar globais.
-- **Q4:** efeito de `static` numa local.
-- **Q5:** mapear local/global/`malloc` para pilha, dados estáticos e heap.
-- **Q6:** alocar vetor dinâmico e liberar.
-- **Q7–Q9:** vazamento, retorno `void *` e teste de `NULL`.
-- **Q10:** por que pilha e heap crescem em sentidos opostos.
+1. **Escopo × tempo de vida.** Escopo é visibilidade no código; tempo de vida é existência na memória.
+2. **Sombreamento com três `x`.** Imprime 3 no bloco interno e 2 depois; a global fica oculta.
+3. **Por que evitar globais.** Qualquer função altera, dificulta rastrear e cria acoplamento.
+4. **O que `static` faz numa local.** Inicializa uma vez e preserva o valor entre chamadas.
+5. **Onde cada variável vive.** Local na pilha; global em dados estáticos; `malloc` no heap.
+6. **Vetor dinâmico de `double`.** `malloc(n * sizeof(double))`, usar e `free`.
+7. **O que é vazamento.** Bloco alocado e inacessível por falta de `free`.
+8. **Por que `malloc` retorna `void *`.** Porque não conhece o tipo; o ponteiro é genérico.
+9. **Por que testar `NULL`.** Porque a alocação pode falhar e o uso do ponteiro inválido é indefinido.
+10. **Por que pilha e heap crescem em sentidos opostos.** Para aproveitar o mesmo espaço livre entre as duas regiões.
 
 ## Perguntas-relâmpago
-1. Escopo × tempo de vida? 2. O que `static int n` faz numa função? 3. Onde vivem locais, globais e `malloc`? 4. O que é vazamento? 5. `malloc` × `calloc`?
+
+1. **Uma variável `static` local é global?**
+   Não. O nome só é visível na função, mas o valor dura o programa inteiro.
+
+2. **Quem libera a memória da pilha?**
+   O próprio mecanismo de chamada, ao retornar da função.
+
+3. **`malloc` zera a memória?**
+   Não. Para memória zerada, use `calloc`.
+
+4. **O que é ponteiro pendurado?**
+   Um ponteiro que aponta para memória já liberada; usá-lo é comportamento indefinido.
+
+5. **Por que a alocação dinâmica existe?**
+   Porque há casos em que o tamanho só é conhecido durante a execução.

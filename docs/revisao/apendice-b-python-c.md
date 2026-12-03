@@ -1,83 +1,63 @@
 # Apêndice B — Python e C: comparativo (revisão)
 
-## Ideia central
-Python e C ocupam cantos opostos: Python prioriza **produtividade**; C prioriza **controle e desempenho**. Saber C revela o que Python esconde (memória, tipos, processador).
+## Explicando sem pressa
 
-## Execução
-- **C**: compilada para código de máquina; roda direto na CPU; rápido; exige compilar e é específico por arquitetura.
-- **Python**: híbrido — compila para **bytecode** e interpreta na **PVM**; roda o `.py` direto; tipicamente 10–100× mais lento.
-- Em C, muitos erros aparecem na **compilação**; em Python, só ao executar a linha.
+Python e C foram feitos para prioridades diferentes. Python quer que você escreva rápido e pense no problema; C quer que você controle a máquina e obtenha desempenho. Aprender C é, em boa parte, descobrir o que Python esconde: tipos fixos, memória manual e compilação.
 
-## Tipagem (dois eixos diferentes)
-| Eixo | Python | C |
-|---|---|---|
-| Quando | dinâmica | estática |
-| Rigidez | forte (recusa misturar) | fraca (converte sozinha) |
+As diferenças não são "melhor ou pior". São trade-offs. Saber qual escolher depende do que você precisa: prototipar rápido ou controlar cada byte.
 
-```python
-x = 10; x = "texto"      # OK
-"5" + 3                  # TypeError
-```
-```c
-int x = 10;
-x = "texto";             // erro de compilação
-char c = 'A'; int n = c + 1;   // n = 66
-double m = 7 / 2;        // 3.0 (divisão inteira antes)
-```
+## Conceitos essenciais
 
-## Inteiros
-- Python: ilimitados (`2**200` exato).
-- C: tamanho fixo; `2000000000 + 2000000000` estoura e vira negativo.
+**Execução.** C é compilado para código de máquina nativo; roda direto e é rápido, mas exige compilar e gera binário por plataforma. Python compila para bytecode e interpreta numa máquina virtual; roda direto, porém mais lento.
 
-## Divisão
-`7 / 2` → Python 3.5 (`//` = 3); C = 3 (inteiro). Média de inteiros precisa de `/ 3.0`.
+**Tipagem — dois eixos.** Dinâmica × estática responde *quando* o tipo é definido: em execução (Python) ou na compilação (C). Forte × fraca responde *quão rígida* é a mistura: Python recusa `"5" + 3`; C converte muita coisa sozinho.
 
-## Sintaxe e E/S
-- Python: indentação; C: chaves `{ }` + `;`; tipos declarados.
-- Saída C: `printf` com `%d`, `%s`, `%f`; entrada `scanf` exige `&idade`.
-```c
-scanf("%49s", nome);
-scanf("%d", &idade);
-```
+**Inteiros.** Python usa precisão arbitrária; C usa tamanho fixo e pode estourar. `2000000000 + 2000000000` vira negativo em `int`.
 
-## Laços e coleções
-- `for i in range(5)` × `for (int i=0; i<5; i++)`.
-- **Lista** Python: cresce, mistura tipos, sabe o tamanho, `IndexError`.
-- **Array** C: fixo, homogêneo, sem checagem (`v[10]` lê lixo/quebra). Crescer exige `malloc`/`realloc` + cópia.
+**Divisão.** Em Python 3, `/` sempre dá float. Em C, divisão entre inteiros trunca. Para obter 3,5 em C, use `7 / 2.0`.
 
-## Memória
-- Python: **garbage collector**; nunca se libera manualmente.
-- C: manual — `malloc`/`free`; esquecer = **vazamento**; usar depois do free = bug.
+**Sintaxe.** C declara tipos, usa chaves e ponto e vírgula. A indentação é só estilo. Python usa indentação como parte da sintaxe.
 
-## Quadro-resumo
-| Dimensão | Python | C |
-|---|---|---|
-| Execução | bytecode + PVM | código de máquina |
-| Velocidade | 10–100× mais lenta | muito rápida |
-| Tipagem | dinâmica e forte | estática e fraca |
-| Inteiros | ilimitados | fixos (estouram) |
-| `7/2` | 3.5 | 3 |
-| Blocos | indentação | `{ }` + `;` |
-| Coleção | `list` | array |
-| Memória | automática | manual |
-| Ponteiros | escondidos | explícitos |
-| Foco | produtividade | controle |
+**Entrada e saída.** Python usa `input` e `print`; C usa `scanf` com `&` e `printf` com especificadores. Em C, limite o tamanho da string lida.
 
-## Pegadinhas de prova
-- "Tipagem forte" ≠ "tipagem estática": são eixos independentes.
-- C é fracamente tipada, mas **estaticamente** tipada.
-- Python é dinamicamente tipada, mas **fortemente** tipada.
-- Divisão inteira em C é a fonte clássica de médias erradas.
+**Coleções.** Lista Python cresce, mistura tipos e verifica índice. Array C tem tamanho fixo, tipo único e nenhuma verificação; crescer exige `malloc`/`realloc` e cópia.
+
+**Memória.** Python tem coletor de lixo. C exige `free` para cada `malloc`; esquecer gera vazamento.
+
+## Erros comuns
+
+- Achar que "tipagem forte" é o mesmo que "tipagem estática".
+- Esperar que `7/2` dê 3,5 em C.
+- Usar `scanf("%s")` sem limite e estourar o buffer.
+- Acessar índice inválido em C e esperar um erro.
+- Esquecer o `free`.
 
 ## O que as questões cobram
 
-- **Q1:** o que é execução híbrida (bytecode + VM).
-- **Q2–Q3:** separar tipagem dinâmica/estática de forte/fraca.
-- **Q4–Q5:** divisão inteira e overflow de inteiros em C.
-- **Q6:** ler nome/idade nas duas linguagens (com `&` e limite de buffer).
-- **Q7–Q8:** crescer coleção e acessar índice inválido.
-- **Q9:** quem gerencia memória em cada linguagem.
-- **Q10:** escolher linguagem por cenário, justificando o trade-off.
+1. **O que é execução híbrida.** Compilar para bytecode e interpretar em uma máquina virtual.
+2. **Dinâmica × estática.** O tipo pertence ao valor em execução ou à variável na compilação.
+3. **Forte × fraca.** Recusa conversões implícitas ou permite muitas conversões silenciosas.
+4. **Por que `7/2` difere.** Python produz float; C faz divisão inteira.
+5. **Por que inteiros estouram em C.** Porque têm tamanho fixo; Python cresce conforme necessário.
+6. **Ler nome e idade.** Em C, `scanf("%49s")` e `scanf("%d", &idade)`.
+7. **Crescer uma coleção.** `append` em Python; realocar e copiar em C.
+8. **Acessar índice inválido.** Python levanta `IndexError`; C tem comportamento indefinido.
+9. **Quem libera memória.** O coletor de lixo em Python; o programador em C.
+10. **Escolher linguagem por cenário.** Protótipo → Python; driver/hardware → C; análise de dados → Python.
 
 ## Perguntas-relâmpago
-1. O que significa híbrido? 2. Dinâmica × estática? 3. Forte × fraca? 4. Por que `7/2` difere? 5. Quem libera memória em cada uma?
+
+1. **C é fortemente ou fracamente tipada?**
+   Fracamente: converte muitos tipos implicitamente e permite reinterpretar bits com cast.
+
+2. **Python é estática ou dinâmica?**
+   Dinâmica: o tipo acompanha o valor em execução.
+
+3. **Por que a divisão inteira engana?**
+   Porque trunca a parte fracionária antes de qualquer atribuição a float.
+
+4. **O que o coletor de lixo faz?**
+   Libera automaticamente memória que não é mais usada.
+
+5. **Qual a maior responsabilidade ao programar em C?**
+   Gerenciar memória e respeitar limites de buffers e arrays.

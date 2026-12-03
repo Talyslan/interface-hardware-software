@@ -1,61 +1,67 @@
 # Unidade 2 — C: fundamentos (revisão)
 
-## Ideia central
-Uma **variável** é uma região de memória **nomeada e tipada**. C exige declarar tipos, compilar antes de rodar e gerenciar memória — o oposto do Python (ver Apêndice B).
+## Explicando sem pressa
 
-## Estrutura e tipos
-- `main` é o ponto de entrada; `#include <stdio.h>` traz `printf`/`scanf`; comandos terminam em `;`; blocos usam `{ }`.
-- Tipos: `char` (8), `int` (32), `float` (32), `double` (64), `void`.
-- Modificadores: `signed`, `unsigned` (dobra o alcance positivo), `short` (16), `long`.
-- **Lixo de memória**: variável não inicializada contém valor imprevisível — inicialize antes de ler.
-- Identificadores: letras/números/`_`, não começam com número, *case-sensitive*, não podem ser palavra-chave.
+Em C, uma variável não é apenas um nome: é uma **região de memória com tipo**. O tipo define quantos bytes serão reservados e como o conteúdo será interpretado. Declarar é pedir espaço; atribuir é escrever nesse espaço; ler antes de atribuir é ler lixo.
 
-## Entrada e saída
-Especificadores: `%c`, `%d`/`%i`, `%u`, `%f`, `%s`, `%x`, `%p`, `%e`.
-- `printf` **sem** `&`; `scanf` **com** `&` (para tipos básicos).
-- `scanf("%d/%d/%d", &d, &m, &a)` impõe formato.
-- `getchar()`/`putchar()` para um caractere.
-- `%.2f` = duas casas decimais.
+C também é explícito em outros sentidos: blocos usam chaves, comandos terminam em ponto e vírgula, a entrada precisa do endereço da variável e o programa é compilado antes de rodar. Nada disso é capricho — é o que permite ao compilador gerar código eficiente e avisar sobre erros cedo.
 
-## Constantes e escapes
-- `#define PI 3.1415`: substituição de texto **antes** de compilar (pré-processador).
-- `const float PI = ...`: variável somente leitura.
-- Sufixos: `3.14F` (float), `10L` (long), `453U` (unsigned).
-- Escapes: `\n`, `\t`, `\\`, `\"`, `\'`, `\0`, `\a`.
+## Conceitos essenciais
 
-## Operadores
-- **Aritméticos**: `+ - * / %`; `/` entre inteiros é **divisão inteira** (`5/4 == 1`); basta um real (`5/4.0`) para obter 1.25.
-- **Relacionais** retornam 1/0: `> >= < <= == !=`.
-- **Lógicos**: `&&`, `||`, `!` (com curto-circuito).
-- **`=` atribui, `==` compara** — `if (x = 5)` é sempre verdadeiro.
-- **Atribuição simplificada**: `x += 5`; cuidado: `x *= y - 10` é `x = x * (y - 10)`.
-- **Incremento**: `++x` incrementa antes; `x++` usa antes.
-- **Cast**: `(float) a / b`.
-- **Precedência** (resumo): `()` → unários → `* / %` → `+ -` → shifts → relacionais → igualdade → `& ^ |` → `&& ||` → `?:` → atribuição → `,`.
+**Estrutura.** Todo programa tem uma `main`, o ponto de entrada. `#include <stdio.h>` traz declarações de `printf` e `scanf`. O `return 0` informa sucesso ao sistema.
 
-## Do C ao código de máquina
-`gcc -S` gera assembly (legível); o montador gera bytes. Exemplo de `int soma(int x, int y){return x+y;}` em x86-64 `-O0`:
-```
-55 48 89 e5 89 7d fc 89 75 f8 8b 45 f8 03 45 fc 5d c3
-```
-Três níveis do mesmo programa: C → assembly (`addl ...`) → bytes (`03 45 fc`). `objdump -d` mostra os dois últimos. A ISA define o que a CPU entende.
+**Variáveis.** `tipo nome;` reserva espaço; `tipo nome = valor;` também inicializa. Nomes aceitam letras, números e `_`, não começam com número, diferenciam maiúsculas e não podem ser palavras reservadas.
 
-## Pegadinhas de prova
-- `5 / 2` é 2, não 2.5; média de inteiros precisa de `/ 3.0` ou cast.
-- Esquecer `&` no `scanf` compila, mas grava em endereço inválido.
-- `#define` não é variável; não tem tipo nem escopo.
-- `=` dentro de `if` é erro silencioso.
-- `sizeof`/tipos variam por arquitetura (os tamanhos da tabela são típicos).
+**Lixo de memória.** A posição já continha bits de uso anterior. Se você não inicializa, o valor é imprevisível — e pode mudar de uma execução para outra.
+
+**Tipos básicos.** `char` (1 byte), `int` (tipicamente 4), `float` (4), `double` (8) e `void` (sem valor). Modificadores ajustam faixa e tamanho: `signed`, `unsigned`, `short`, `long`.
+
+**Saída.** `printf` usa especificadores: `%d` inteiro, `%u` sem sinal, `%f` real, `%c` caractere, `%s` string, `%x` hexadecimal, `%p` ponteiro. A ordem dos valores deve casar com a ordem dos especificadores.
+
+**Entrada.** `scanf` precisa saber **onde** guardar, então recebe o endereço: `scanf("%d", &idade)`. Esquecer o `&` é um erro que compila e costuma travar. Para um caractere, `getchar` e `putchar`.
+
+**Constantes.** `#define` é substituição de texto feita antes de compilar; `const` cria uma variável que o compilador não deixa alterar. São mecanismos diferentes, com efeitos diferentes.
+
+**Operadores.** Divisão entre inteiros trunca: `5/4` é 1. Basta um operando real para obter o resultado fracionário. `=` atribui; `==` compara. `++x` incrementa antes; `x++` usa antes. O cast `(float)` força a conversão.
+
+**Precedência.** Parênteses primeiro; depois unários, multiplicação/divisão, soma/subtração, shifts, comparações, igualdade, operadores bit a bit, lógicos, ternário e atribuição. Na dúvida, coloque parênteses: o código fica claro e correto.
+
+**Do C à máquina.** `gcc -S` mostra o assembly; o montador gera os bytes. Ver os três níveis — C, assembly e binário — é ver a interface hardware/software no seu próprio código.
+
+## Erros comuns
+
+- Dividir inteiros e esperar casas decimais.
+- Escrever `if (x = 5)` querendo comparar.
+- Usar `%d` para imprimir `float`; o resultado é indefinido.
+- Esquecer o `&` no `scanf`.
+- Achar que declarar zera a variável.
 
 ## O que as questões cobram
 
-- **Q1 e Q10:** escrever programas completos com `scanf`/`printf` (soma e IMC).
-- **Q2–Q4:** const × variável, lixo de memória e validade de identificadores.
-- **Q5:** comportamento de especificador de formato incompatível (`%d` com `float`).
-- **Q6:** divisão inteira × real (`5/2` e `5/2.0`).
-- **Q7:** pré × pós-incremento.
-- **Q8:** condição de faixa (`0 <= x <= 100` não funciona como parece).
-- **Q9:** `=` dentro de `if`.
+1. **Somar, subtrair e multiplicar dois inteiros.** Ler com `scanf("%d %d", &a, &b)` e imprimir as três contas.
+2. **Constante × variável.** Variável muda; `const` é somente leitura e `#define` é substituição de texto.
+3. **O que é lixo de memória.** O conteúdo indefinido de uma variável não inicializada.
+4. **Quais nomes são válidos.** `_teste` e `Val_123`; `1cont`, `int` e `nota-final` não são.
+5. **`%d` com `float`.** É comportamento indefinido: os bits do float são lidos como inteiro.
+6. **`5/2` e `5/2.0`.** O primeiro dá 2 (divisão inteira); o segundo, 2,5.
+7. **Pré e pós-incremento.** Com `y = x++`, `y` recebe o valor antigo; com `y = ++x`, recebe o novo.
+8. **Condição de faixa.** `x >= 0 && x <= 100`; escrever `0 <= x <= 100` não funciona.
+9. **Por que `if (x = 5)` é sempre verdadeiro.** Porque atribui 5 e a expressão vale 5.
+10. **Calcular IMC.** `peso / (altura * altura)`, com variáveis `float` e `%.2f`.
 
 ## Perguntas-relâmpago
-1. `int x = 5/2;` e `float f = 5/2.0;`? (2 e 2.5) 2. Por que inicializar variáveis? 3. `x=10; y=x++;` → ? (y=10, x=11) 4. Expressão para 0 ≤ x ≤ 100? (`x >= 0 && x <= 100`) 5. O que `gcc -S` produz?
+
+1. **Por que inicializar variáveis?**
+   Porque a memória pode conter qualquer coisa; sem inicialização, o valor é imprevisível.
+
+2. **Quando usar `#define` e quando usar `const`?**
+   `#define` para constantes simples de texto; `const` quando você quer uma variável tipada e protegida pelo compilador.
+
+3. **O que acontece em `scanf` sem `&`?**
+   O programa passa uma cópia do valor em vez do endereço e escreve em memória inválida — costuma travar.
+
+4. **Por que `5/4.0` dá 1,25?**
+   Porque o operando real promove a divisão para ponto flutuante.
+
+5. **O que `gcc -S` produz?**
+   Um arquivo `.s` com o assembly gerado a partir do C.

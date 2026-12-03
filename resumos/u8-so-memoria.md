@@ -1,60 +1,63 @@
 # Unidade 8 — SO e hierarquia de memória (revisão)
 
-## Ideia central
-Memória não é um bloco único: é uma **hierarquia** em que cada nível é cache do abaixo. O que faz isso funcionar é a **localidade** dos programas.
+## Explicando sem pressa
 
-## O abismo processador–memória
-Processadores ficaram muito mais rápidos que a DRAM. Tecnologias:
-| Tecnologia | Onde | Perfil |
-|---|---|---|
-| SRAM | registradores e caches | muito rápida, cara, pequena |
-| DRAM | memória principal | rápida, capacidade média |
-| SSD/disco | armazenamento | lento, enorme, barato |
+Existe um desequilíbrio físico no computador: memória rápida é pequena e cara; memória grande é lenta. Se a CPU esperasse todo acesso na memória principal, passaria a maior parte do tempo parada. A solução é uma **hierarquia**: pequenos níveis rápidos guardam cópias dos dados que provavelmente serão usados, evitando o caminho longo.
 
-## Localidade
-- **Temporal**: dado acessado agora tende a ser acessado de novo em breve (ex.: `sum` no laço).
-- **Espacial**: endereços vizinhos tendem a ser acessados (ex.: percorrer array em ordem).
+Isso só funciona porque programas não acessam a memória de forma aleatória. Eles têm **localidade**: usam o mesmo dado várias vezes e acessam endereços próximos. A cache aposta nesse comportamento.
 
-Percorrer `v[0], v[1], ...` é **stride-1** (melhor localidade). Quanto maior o passo, pior.
+## Conceitos essenciais
 
-## Hierarquia
-Registradores (0 ciclos) → L1 (~4) → L2 (~10) → L3 (~50) → DRAM (~200) → SSD/disco (milhões). Dados sobem/descem em **blocos**.
+**Tecnologias.** SRAM é rápida e cara, usada em caches. DRAM é a memória principal. SSD e disco são muito maiores, porém muito mais lentos.
 
-## Caches
-- **Hit**: dado está na cache → rápido.
-- **Miss**: busca o **bloco** no nível abaixo e guarda; pode remover outro (política **LRU**).
-Aceleram por localidade temporal (reuso) e espacial (bloco traz vizinhos). Tudo é automático por hardware — mas o **padrão de acesso** do programa decide os hits.
+**Hierarquia.** Registradores → L1 → L2 → L3 → DRAM → disco → rede. Cada nível é cache do seguinte. Os dados são transferidos em **blocos**, não em bytes isolados.
 
-## Código amigável à cache
-Matrizes em C são **row-major**. Somar por linhas = stride-1 (ótimo); por colunas = stride-N (péssimo), mesmo resultado numérico, desempenho muito diferente:
-```c
-for (i...) for (j...) s += a[i][j];   // rápido
-for (j...) for (i...) s += a[i][j];   // lento
-```
+**Localidade temporal.** Um dado usado agora tende a ser usado de novo em breve. A variável acumuladora de um laço é o exemplo clássico.
 
-## Memória virtual
-Endereços **virtuais** são traduzidos para físicos pela **MMU** com ajuda do SO. Três papéis:
-1. **Cache**: páginas (tipicamente 4 KB) no disco; DRAM é cache delas; ausência = **page fault**.
-2. **Gerência**: cada processo vê seu próprio espaço de endereços, uniforme e privado.
-3. **Proteção**: impede um processo de acessar a memória de outro/kernel.
+**Localidade espacial.** Ao acessar um endereço, os vizinhos provavelmente serão acessados. Percorrer um vetor em ordem aproveita isso, porque o bloco traz vários elementos de uma vez.
 
-## SO
-Camada entre aplicação e hardware; abstrações: **processo**, **memória virtual**, **arquivo**.
+**Hit e miss.** Hit é quando o dado está na cache; miss é quando precisa buscá-lo no nível inferior. Em caso de miss, a cache guarda o bloco e pode remover outro, geralmente o usado há mais tempo (LRU).
 
-## Pegadinhas de prova
-- Localidade é propriedade do **programa**, não da cache.
-- Hit/miss é decidido por hardware; a ordem dos laços é decisão do programador.
-- Page fault não é erro fatal: o SO traz a página do disco.
-- Memória virtual não é "memória no disco"; é a **ilusão** de espaço contínuo.
+**Ordem dos laços.** Matrizes em C são armazenadas por linhas. Percorrer por linhas anda de forma sequencial (stride-1); percorrer por colunas salta de bloco em bloco (stride-N) e gera muitos misses. O resultado é o mesmo; o tempo pode mudar muito.
+
+**Memória virtual.** A MMU traduz endereços virtuais em físicos. Isso permite três coisas: usar o disco como extensão da DRAM (páginas), dar a cada processo um espaço de endereços próprio e proteger a memória entre processos.
+
+**Page fault.** Quando a página acessada não está na memória física, o SO a busca no disco e retoma a instrução. Não é um erro fatal; é parte do funcionamento.
+
+## Erros comuns
+
+- Dizer que a cache "aumenta" a memória. Ela guarda cópias.
+- Achar que localidade é configurada no código; é comportamento do programa.
+- Confundir hit com acerto de algoritmo; é acerto de cache.
+- Achar que percorrer colunas é sempre igual a percorrer linhas.
+- Achar que page fault encerra o programa.
 
 ## O que as questões cobram
 
-- **Q1–Q3:** justificar a hierarquia, dar exemplos de localidade e definir hit/miss.
-- **Q4–Q5:** explicar stride-1 × stride-N e por que a ordem dos laços muda o tempo.
-- **Q6:** ordenar os níveis de cache por velocidade.
-- **Q7:** página e page fault.
-- **Q8–Q9:** os três papéis da memória virtual e como ela protege processos.
-- **Q10:** relacionar processo, memória virtual e arquivo.
+1. **Por que existe hierarquia.** Porque velocidade, tamanho e custo não crescem juntos; níveis compensam com localidade.
+2. **Exemplos de localidade.** Temporal: reusar `soma` no laço. Espacial: percorrer `v[0], v[1], ...`.
+3. **Hit e miss.** Hit é leitura rápida na cache; miss busca o bloco no nível inferior.
+4. **Stride-1 × stride-N.** O primeiro usa o bloco inteiro; o segundo troca de bloco a cada acesso.
+5. **Ordem dos laços.** Por linhas acompanha o layout row-major; por colunas gera misses.
+6. **Níveis de cache.** Registradores são os mais rápidos; disco é o mais lento.
+7. **Página e page fault.** Página é um bloco virtual (tipicamente 4 KB); page fault é sua ausência na DRAM.
+8. **Três papéis da memória virtual.** Cache de páginas, gerência de espaço e proteção.
+9. **Como a memória virtual protege.** A tradução verifica permissões e impede acessos a páginas de outros processos.
+10. **Abstrações do SO.** Processo esconde a CPU compartilhada; memória virtual, a memória física; arquivo, os dispositivos.
 
 ## Perguntas-relâmpago
-1. Localidade temporal × espacial? 2. Hit × miss? 3. Por que por linhas é mais rápido? 4. Três papéis da memória virtual? 5. O que é page fault?
+
+1. **Por que acessar um vetor em ordem é mais rápido?**
+   Porque os vizinhos chegam juntos no mesmo bloco de cache.
+
+2. **O que acontece em um miss?**
+   A cache busca o bloco no nível inferior, guarda e possível remove outro.
+
+3. **Qual a diferença entre DRAM e disco?**
+   A DRAM é muito mais rápida e menor; o disco é enorme, barato e lento.
+
+4. **Memória virtual é memória no disco?**
+   Não. É uma abstração que usa o disco como apoio para páginas ausentes.
+
+5. **Como dois processos ficam isolados?**
+   Cada um tem seu espaço virtual; a tradução e as permissões impedem acessos cruzados.

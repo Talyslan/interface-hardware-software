@@ -1,62 +1,70 @@
 # Unidade 0 — Introdução, abstração e ferramentas (revisão)
 
-## Ideia central
-Um programa em alto nível não roda direto: atravessa camadas de tradução até virar binário. Entender essa cadeia é entender a **interface hardware/software**. A frase que costura tudo: **informação = bits + contexto** — o mesmo padrão de bits pode ser inteiro, float, caractere ou instrução; o **tipo** é a interpretação.
+## Explicando sem pressa
 
-## Pipeline de tradução (gcc)
-| Fase | Ferramenta | Entrada → Saída |
-|---|---|---|
-| Pré-processamento | `cpp` | `ola.c` → `ola.i` (expande `#include`/`#define`) |
-| Compilação | `cc1` | `ola.i` → `ola.s` (assembly) |
-| Montagem | `as` | `ola.s` → `ola.o` (objeto realocável) |
-| Ligação | `ld` | `ola.o` + bibliotecas → `ola` (executável) |
+Programar em C é escrever instruções para uma máquina que **não entende C**. Entre o seu arquivo `.c` e o processador existe uma cadeia de traduções. Cada etapa faz uma transformação específica e entrega um arquivo diferente para a próxima. Entender essa cadeia evita tratar o compilador como mágica.
 
-Depois entra o **carregador** (loader) do SO, que copia o executável para a memória e inicia o processo.
-Comandos: `gcc -E` (só pré-processa), `-S` (assembly), `-c` (objeto), `-o` (executável).
+A ideia que amarra o curso inteiro é simples: **bits sozinhos não significam nada**. O mesmo byte pode ser o número 65, a letra `'A'` ou parte de uma instrução. Quem decide é o contexto — em C, o **tipo**. Por isso dizemos que informação é bits **mais** contexto.
 
-## Métodos de implementação
-- **Compilação** (C, C++): tradução inteira para código de máquina; execução rápida.
-- **Interpretação pura** (JS, PHP): executa sentença a sentença; 10–100× mais lenta; erros apontam para o fonte.
-- **Híbrido** (Java, Python): compila para **bytecode**, interpretado por uma **VM**; **JIT** compila trechos quentes em tempo de execução.
+Outra ideia central é a **abstração**: cada camada esconde os detalhes da camada de baixo. Você usa `printf` sem saber como a biblioteca fala com o sistema operacional, que por sua vez esconde o disco e a tela. O curso desce essas camadas para mostrar o que existe embaixo.
 
-## Como o hardware executa
-Ciclo: **busca → decodifica → executa → atualiza o PC**. O **PC** guarda o endereço da próxima instrução; **ISA** define o conjunto de instruções. Operações básicas: `Load`, `Store`, `Operate`, `Jump`.
+## Conceitos essenciais
 
-**Von Neumann**: memória única para dados e instruções, separada da CPU — base das linguagens imperativas (variável = célula, atribuição = move dados, iteração = instruções adjacentes). A ligação CPU–memória limitada é o **gargalo de von Neumann**.
+**As quatro fases da tradução.** O comando `gcc` orquestra tudo:
 
-## Hierarquia de memória e SO
-Registradores → L1 → L2 → L3 → DRAM → SSD/disco → rede: cada nível é **cache** do abaixo; funciona pela **localidade** (temporal e espacial).
+1. **Pré-processamento** (`cpp`): resolve linhas que começam com `#`. O `#include` cola o conteúdo do cabeçalho; o `#define` substitui texto. O resultado ainda é C (`ola.i`).
+2. **Compilação** (`cc1`): traduz C para **assembly**, uma representação legível das instruções (`ola.s`).
+3. **Montagem** (`as`): converte o assembly em instruções binárias, gerando um objeto realocável (`ola.o`). "Realocável" porque ainda há endereços e símbolos pendentes.
+4. **Ligação** (`ld`): junta o seu objeto às bibliotecas (como a que contém `printf`) e resolve os símbolos, produzindo o executável.
 
-SO oferece três abstrações: **processo** (programa em execução, com CPU/memória "só para si"), **memória virtual** (espaço de endereços privado e uniforme) e **arquivo** (todo dispositivo de E/S como sequência de bytes).
+Depois disso entra o **carregador** do sistema operacional: ele copia o executável para a memória e começa a execução.
 
-## Paradigmas e critérios (Sebesta)
-Paradigmas: imperativo/procedural (C), orientado a objetos (Java/C++), funcional (Lisp/Haskell), lógico (Prolog). Scripts são imperativas — o que as une é a **implementação** (interpretação).
+**Compilar, interpretar ou os dois.** Linguagens compiladas (C) traduzem o programa inteiro antes de rodar — execução rápida, erro pego cedo. Linguagens interpretadas executam o fonte sentença por sentença — flexíveis, porém lentas. Sistemas híbridos (Java, Python) compilam para um **bytecode** e o executam numa máquina virtual; o **JIT** compila em tempo de execução os trechos mais usados.
 
-Critérios: **legibilidade, facilidade de escrita, confiabilidade, custo** — costumam entrar em conflito (ex.: Java checa índice de vetor = mais confiável, mais lento).
+**O ciclo da CPU.** O processador repete: busca a instrução apontada pelo **PC**, decodifica, executa e atualiza o PC. As operações básicas são carregar, armazenar, operar e saltar. O conjunto de instruções que ele entende é a **ISA**.
 
-## Fórmula
-Lei de Amdahl: se fração α é acelerada k vezes,
-\[ S = \frac{1}{(1-\alpha) + \alpha/k} \]
-Ex.: α = 0,6 e k = 3 → S ≈ 1,67×.
+**Von Neumann.** Memória única para dados e instruções, ligada a uma CPU que as busca. Isso explica por que linguagens imperativas são naturais: variáveis imitam posições de memória, atribuições movem dados e laços aproveitam instruções vizinhas. A ligação CPU–memória é o **gargalo**.
 
-## Pegadinhas de prova
-- Pré-processador **não entende C**; só manipula texto.
-- Assembly é saída comum a compiladores de linguagens diferentes.
-- Interpretação pura não gera código de máquina; híbrido gera **bytecode**.
-- O gargalo de von Neumann é a **conexão** CPU–memória, não a CPU.
-- Acelerar parte pequena do sistema rende pouco (Amdahl).
+**Hierarquia e caches.** Memória rápida é pequena e cara; memória grande é lenta. A solução é empilhar níveis, cada um servindo de cache para o de baixo. Isso funciona porque programas têm **localidade**: reusam dados recentes (temporal) e acessam vizinhos (espacial).
+
+**O sistema operacional.** Ele oferece três ilusões: **processo** (programa com CPU e memória "só para si"), **memória virtual** (espaço de endereços privado) e **arquivo** (todo dispositivo como sequência de bytes).
+
+**Paradigmas e critérios.** Linguagens se agrupam em imperativas, orientadas a objetos, funcionais e lógicas. Sebesta avalia legibilidade, facilidade de escrita, confiabilidade e custo — critérios que frequentemente conflitam.
+
+## Erros comuns
+
+- Dizer que o pré-processador "compila" ou "entende C". Ele só manipula texto.
+- Confundir o arquivo `.o` com o executável: ainda faltam símbolos e bibliotecas.
+- Achar que interpretação pura gera código de máquina. Ela não gera.
+- Achar que cache "deixa a memória maior". Ela guarda cópias para evitar acessos lentos.
+- Usar a Lei de Amdahl esquecendo que só a fração acelerada melhora.
 
 ## O que as questões cobram
 
-As 10 questões giram em torno de:
-- **Q1:** ordem das fases de tradução, ferramenta e produto de cada uma.
-- **Q2:** dar um exemplo **próprio** de "bits + contexto" (não repetir o do texto).
-- **Q3:** papel do PC e o que um `Jump` faz com ele.
-- **Q4–Q5:** justificar a hierarquia, definir localidade e citar as três abstrações do SO.
-- **Q6:** ler o assembly de `gcc -S` e achar a chamada de `printf`/`puts`.
-- **Q7–Q8:** comparar compilação, interpretação e híbridos; explicar von Neumann.
-- **Q9:** critérios de Sebesta com um trade-off concreto.
-- **Q10:** aplicar Amdahl (α = 0,5 e k = 4 → 1,6×).
+1. **Quais são as fases e os produtos?** `cpp` gera `.i`; `cc1`, `.s`; `as`, `.o`; `ld`, o executável.
+2. **O que é "bits + contexto"?** O mesmo padrão de bits muda de sentido conforme o tipo: `0x41` é 65 ou `'A'`.
+3. **O que o PC faz e como um `Jump` o altera?** O PC guarda o endereço da próxima instrução; o salto sobrescreve esse valor com o destino.
+4. **Por que existe hierarquia?** Porque não há memória rápida, grande e barata ao mesmo tempo; a localidade compensa os níveis lentos.
+5. **Quais abstrações o SO oferece?** Processo, memória virtual e arquivo; cada uma esconde multiplexação, memória física e dispositivos.
+6. **Como achar a chamada de `printf` no assembly?** Compile com `gcc -S` e procure `call printf@PLT` ou `call puts@PLT`.
+7. **Como comparar os métodos de execução?** Compilado = rápido e específico; interpretado = flexível e lento; híbrido = bytecode + VM/JIT.
+8. **Por que von Neumann combina com imperativo?** Porque o estilo espelha o hardware: variáveis, atribuição e repetição.
+9. **Quais são os critérios de avaliação?** Legibilidade, escrita, confiabilidade e custo; exemplo de conflito é checar limites de vetor.
+10. **Como aplicar Amdahl?** Se metade do tempo fica 4× mais rápida, o ganho é \(1/(0{,}5+0{,}125)=1{,}6\times\).
 
 ## Perguntas-relâmpago
-1. Quatro fases + ferramentas + arquivos? 2. Diferença compilação/interpretação/híbrido? 3. O que o PC faz após um `Jump`? 4. Três abstrações do SO? 5. Por que von Neumann favorece linguagens imperativas?
+
+1. **O pré-processador entende C?**
+   Não. Ele apenas trata diretivas e substitui texto antes da compilação.
+
+2. **Qual a vantagem do assembly?**
+   É legível para humanos e serve como saída comum de compiladores de linguagens diferentes.
+
+3. **O que é a ISA?**
+   O contrato que define quais instruções existem e qual é o efeito delas no estado da máquina.
+
+4. **Por que caches funcionam?**
+   Porque programas têm localidade: reusam os mesmos dados e acessam endereços próximos.
+
+5. **Programa e processo são a mesma coisa?**
+   Não. Programa é o arquivo; processo é o programa em execução, com memória e estado próprios.

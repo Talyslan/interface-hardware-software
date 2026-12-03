@@ -1,89 +1,69 @@
 # Unidade 7 — Tipos definidos pelo usuário (revisão)
 
-## Ideia central
-`struct` agrupa campos de tipos diferentes; `union` compartilha memória; `enum` nomeia constantes; `typedef` cria apelidos. Na memória, tudo vira **offset + padding**.
+## Explicando sem pressa
 
-## `struct`
-```c
-struct cadastro {
-    char nome[50];
-    int  idade;
-    char rua[50];
-    int  numero;
-};                  // ; obrigatório
-```
-Acesso com `.`:
-```c
-struct cadastro c;
-strcpy(c.nome, "Carlos");
-c.idade = 18;
-```
-- Inicialização posicional: `{"Carlos", 18, "Avenida Brasil", 1082}`.
-- **Array de structs** e **structs aninhadas** são naturais.
-- Struct **pode** ser copiada com `=` (copia todos os campos) — diferente de array.
+Até agora, os tipos eram simples (um inteiro, um caractere) ou homogêneos (um array de inteiros). Mas uma pessoa não é só um nome nem só uma idade: é um conjunto de campos de tipos diferentes. A `struct` resolve isso, agrupando tudo em um único tipo.
 
-## Ponteiros para struct: `->`
-`p->campo` ≡ `(*p).campo` (os parênteses são necessários porque `.` tem precedência maior que `*`).
-```c
-long area(struct rect *rp) { return rp->width * rp->height; }
-```
+A `union` parece uma struct, mas é o oposto: em vez de somar espaços, faz os campos **compartilharem** o mesmo espaço. Só um valor faz sentido por vez. `enum` dá nomes a números, e `typedef` cria apelidos para tipos.
 
-## `union`
-Todos os campos ocupam o **mesmo espaço**; tamanho = maior membro; só um válido por vez.
-```c
-union tipo { short x; unsigned char c; };  // sizeof = 2
-t.x = 1545;   // t.c lê o byte baixo
-```
-Serve para reinterpretar os mesmos bytes sob tipos diferentes.
+Na memória, uma struct é apenas uma região contígua com **deslocamentos** bem definidos. O compilador insere **padding** para respeitar o alinhamento exigido pelo hardware.
 
-## `enum`
-Constantes nomeadas, representadas por inteiros começando em **0**.
-```c
-enum semana { DOM, SEG, TER, QUA, QUI, SEX, SAB }; // DOM=0 ... SAB=6
-enum status { OK = 0, ERRO = 1, FIM = -1 };
-```
+## Conceitos essenciais
 
-## `typedef`
-Cria **sinônimo** (não um tipo novo):
-```c
-typedef struct { char nome[50]; int idade; } Cadastro;
-Cadastro c;   // dispensa "struct"
-```
+**Struct.** Agrupa campos. O acesso é com `.`; a cópia com `=` copia todos os campos (diferente de array). Pode conter outras structs e formar arrays.
 
-## Layout e alinhamento
-Struct = região contígua; o compilador guarda o **offset** de cada campo.
-Para `struct rec { int i; int j; int a[2]; int *p; }`:
-| Campo | i | j | a[0] | a[1] | p |
-|---|---|---|---|---|---|
-| Offset | 0 | 4 | 8 | 12 | 16 |
+**Ponteiro para struct.** `p->campo` é o mesmo que `(*p).campo`. O atalho existe porque `.` tem precedência maior que `*`.
 
-Total: 24 bytes. `r->j` vira `mov 4(%rdi), ...` — o nome do campo desaparece.
+**Union.** Todos os campos começam no mesmo endereço; o tamanho é o do maior membro. Serve para reinterpretar bytes, mas é fácil perder o controle de qual campo está ativo.
 
-**Padding**: cada tipo de K bytes deve ficar em endereço múltiplo de K.
+**Enum.** Cada nome vale um inteiro, começando em 0. Você pode fixar valores explicitamente. O código fica mais legível do que usar números soltos.
+
+**Typedef.** Cria um sinônimo, não um tipo novo. Muito usado para dispensar a palavra `struct`.
+
+**Layout e padding.** Cada campo tem um offset. Um `int` precisa começar em endereço múltiplo de 4; um `double`, de 8. Para garantir isso, o compilador insere bytes vazios. Por isso `sizeof` às vezes é maior que a soma dos campos.
+
 ```c
 struct S1 { int i; char c; int j; };
 ```
-| i | c | padding | j |
-|---|---|---|---|
-| 0 | 4 | 5–7 | 8 |
 
-`sizeof(struct S1) == 12`, não 9. **A ordem dos campos muda o tamanho**: declare do maior para o menor alinhamento.
+`i` ocupa 0–3, `c` ocupa 4, o padding ocupa 5–7 e `j` ocupa 8–11: total 12 bytes, não 9.
 
-## Pegadinhas de prova
-- `union` não soma os tamanhos; `struct` soma (mais padding).
-- `enum` é inteiro para o compilador — `printf("%d", hoje)` funciona.
-- `typedef` não cria tipo distinto para o compilador (não há checagem extra).
-- `sizeof` de struct com padding surpreende; calcule offsets, não só a soma.
+**Ordem importa.** Declarar campos do maior para o menor alinhamento reduz o padding. Isso importa quando há milhões de structs ou quando os dados vão para a rede.
+
+## Erros comuns
+
+- Achar que union soma os tamanhos.
+- Usar `.` em um ponteiro para struct.
+- Esperar que `typedef` crie um tipo distinto para o compilador.
+- Calcular `sizeof` apenas somando os campos, ignorando padding.
+- Ler um membro de union diferente do que foi escrito.
 
 ## O que as questões cobram
 
-- **Q1 e Q7:** criar structs, ler arrays de structs e calcular (distância/média).
-- **Q2 e Q9:** `.` × `->` e por que o operador seta existe.
-- **Q3–Q4:** struct × union na memória e `sizeof` de uma union.
-- **Q5:** valores de um `enum`.
-- **Q6:** reescrever com `typedef`.
-- **Q8:** structs aninhadas.
-- **Q10:** calcular `sizeof` com **padding**.
+1. **Struct ponto e distância.** Dois campos `double`; distância com `sqrt(dx*dx + dy*dy)`.
+2. **`c.campo` × `p->campo`.** O primeiro acessa a variável; o segundo, via ponteiro.
+3. **Struct × union.** Struct soma espaços; union sobrepõe no mesmo endereço.
+4. **Tamanho da union `{ int; char[4]; }`.** 4 bytes, o tamanho do maior membro.
+5. **Valores de um enum de meses.** Janeiro 0 e dezembro 11 (se começarem em zero).
+6. **Reescrever com `typedef`.** `typedef struct { ... } Cadastro;` e usar `Cadastro c;`.
+7. **Array de structs com média.** Ler os alunos, calcular a média e guardar o índice do maior.
+8. **Struct aninhada.** `struct retangulo` com dois `struct ponto`; acesso `r.sup_esq.x`.
+9. **Por que `->` existe.** Para evitar `(*p).campo` e deixar o acesso por ponteiro claro.
+10. **`sizeof` de `{ char a; int b; }`.** 8 bytes: 1 de `a`, 3 de padding e 4 de `b`.
 
 ## Perguntas-relâmpago
-1. `struct` × `union` na memória? 2. `p->x` equivale a? 3. Valor de `TER` no enum? 4. `sizeof(struct S1)`? (12) 5. Como reduzir padding?
+
+1. **Struct pode ser copiada com `=`?**
+   Sim. Array não pode; struct copia todos os campos.
+
+2. **Qual o tamanho de uma union?**
+   O do maior membro, pois todos compartilham o mesmo espaço.
+
+3. **O que um `enum` vale para o compilador?**
+   Um inteiro; os nomes são apenas constantes simbólicas.
+
+4. **Por que existe padding?**
+   Para alinhar cada campo ao múltiplo exigido pelo hardware.
+
+5. **Como reduzir o tamanho de uma struct?**
+   Ordenando os campos do maior para o menor alinhamento.

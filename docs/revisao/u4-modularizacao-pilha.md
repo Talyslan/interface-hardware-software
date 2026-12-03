@@ -1,81 +1,66 @@
 # Unidade 4 — Modularização e a pilha (revisão)
 
-## Ideia central
-Programas grandes se dividem em **funções** (estrutura + reuso). A chamada de função usa a **pilha**: é o que permite voltar ao ponto certo — e, mal usada, vira **buffer overflow**.
+## Explicando sem pressa
 
-## Funções
-`tipo_retorno nome(parâmetros) { corpo }`; declare **antes de usar** ou use **protótipo**:
+Funções existem para não repetir código e para dar nome a uma tarefa. Em vez de um `main` gigante, você escreve pequenas funções com responsabilidades claras e as chama. O programa fica mais fácil de ler, testar e corrigir.
+
+Por baixo, chamar uma função é mais do que "pular para outro lugar". A máquina precisa lembrar **para onde voltar**, guardar as variáveis locais e passar os argumentos. Ela faz isso com uma **pilha**: uma estrutura em que o último a entrar é o primeiro a sair, como uma pilha de pratos.
+
+## Conceitos essenciais
+
+**Declaração e protótipo.** A função precisa ser conhecida antes do uso. Se você a define depois da `main`, declare antes um protótipo com a assinatura. Cada parâmetro precisa do próprio tipo.
+
+**Passagem por valor.** Em C, a função recebe sempre uma **cópia**. Alterar o parâmetro não altera a variável original. Para alterar, passe o endereço e use ponteiro: a função mexe no valor apontado.
+
 ```c
-int quadrado(int a);       // protótipo
-int quadrado(int a) { return a * a; }
+void soma_um(int *n) { (*n)++; }
+soma_um(&x);
 ```
-- Cada parâmetro precisa do próprio tipo; sem parâmetros use `void`.
-- `return` devolve o valor e **encerra** a função.
-- Boa prática: funções de cálculo não fazem E/S (`printf`/`scanf` ficam na `main`).
 
-## Passagem de parâmetros
-- **Por valor**: a função recebe uma **cópia**; alterar o parâmetro não muda o original.
-- **Por referência**: passa-se o **endereço** (`&` na chamada, `*` na declaração); aí sim altera o original.
-  ```c
-  void soma_um(int *n) { *n = *n + 1; }
-  soma_um(&x);
-  ```
-- `scanf("%d", &x)` é passagem por referência.
-- **Arrays são sempre "por referência"**: passa-se o endereço do primeiro elemento; normalmente um segundo parâmetro informa o tamanho.
+É exatamente o que `scanf` faz. Arrays são um caso especial: o que se passa é o endereço do primeiro elemento, então alterações dentro da função afetam o vetor original.
 
-## Recursão
-Precisa de **caso-base** + **passo recursivo** que se aproxima dele.
-```c
-int fatorial(int n) {
-    if (n == 0) return 1;
-    return n * fatorial(n - 1);
-}
-```
-Custo: profundidade N usa N (+1) quadros simultâneos; sem caso-base → *stack overflow*. A versão iterativa usa memória constante.
+**Recursão.** Uma função pode chamar a si mesma. Precisa de **caso-base** (quando parar) e **passo recursivo** (que se aproxima do caso-base). Sem isso, a pilha cresce até estourar.
 
-## Pilha de execução
-Estrutura **LIFO**; `%rsp` aponta para o topo; a pilha **cresce para endereços menores**. Cada chamada tem um **quadro** (stack frame):
-1. argumentos extras;
-2. **endereço de retorno**;
-3. registradores salvos;
-4. variáveis locais (no topo, perto de `%rsp`).
+**Quadro de pilha.** Cada chamada cria um quadro com argumentos, endereço de retorno, registradores salvos e variáveis locais. `%rsp` aponta para o topo; a pilha cresce para endereços menores. `call` empilha o retorno; `ret` desempilha e volta.
 
-Instruções: `call Q` empilha o endereço de retorno e desvia; `ret` desempilha e volta.
+**Buffer overflow.** Arrays locais ficam na pilha, ao lado do endereço de retorno. Se um programa escreve além do limite, pode sobrescrever esse endereço. `gets` não limita a leitura e por isso foi removida do padrão; use `fgets`, que respeita o tamanho.
 
-## Buffer overflow
-C não verifica limites de arrays; locais ficam ao lado do endereço de retorno.
-```c
-char buf[8];
-gets(buf);          // NUNCA: não limita o tamanho
-fgets(buf, sizeof(buf), stdin);   // seguro: lê no máx. 7 + '\0'
-```
-Escrever além de `buf` corrompe a pilha: no mínimo quebra no `ret`; no pior caso o atacante controla o endereço de retorno.
+**Compilação separada.** Cada `.c` vira um `.o`. O ligador junta os objetos e resolve símbolos entre eles e as bibliotecas. Bibliotecas estáticas são copiadas para o executável; dinâmicas são carregadas em tempo de execução.
 
-## Compilação separada e ligação
-```sh
-gcc -c main.c          # main.o
-gcc -c mat.c           # mat.o
-gcc -o app main.o mat.o
-```
-O **ligador** resolve símbolos entre módulos e bibliotecas:
-- **estática** (`.a`): código copiado para o executável;
-- **dinâmica** (`.so`/`.dll`): carregada em tempo de execução e compartilhada.
-Erro "referência não resolvida" = o ligador não achou a definição.
+## Erros comuns
 
-## Pegadinhas de prova
-- "Passagem por referência" em C é feita com **ponteiros**; a linguagem só tem passagem por valor.
-- `gets` foi removida do padrão — use `fgets`.
-- `call` empilha o endereço de retorno, não os argumentos.
-- Recursão sem caso-base não "trava": estoura a pilha.
+- Achar que alterar o parâmetro dentro da função altera a variável do chamador.
+- Esquecer o caso-base da recursão.
+- Usar `gets` ou `scanf("%s")` sem limite de tamanho.
+- Confundir "endereço de retorno" com "valor de retorno".
+- Achar que o ligador compila; ele só combina o que já foi compilado.
 
 ## O que as questões cobram
 
-- **Q1–Q3:** escrever funções, explicar valor × referência e fazer `troca` com ponteiros.
-- **Q4–Q5:** recursão com caso-base e comparação com a versão iterativa (memória).
-- **Q6–Q7:** endereço de retorno e por que recursão sem base estoura a pilha.
-- **Q8:** perigo do `gets` e reescrita com `fgets`.
-- **Q9:** compilação separada e ligação (`gcc -c` + `gcc -o`).
-- **Q10:** Reconhecer `call`/`ret` no `objdump`.
+1. **Escrever `maior(x, y)`.** Retornar o maior com `if` ou ternário.
+2. **Valor × referência.** Por valor, a função recebe cópia; por referência, recebe endereço e altera o original. `scanf` usa `&` para escrever na variável.
+3. **Trocar dois valores.** `void troca(int *a, int *b)` com variável temporária; chamada com `&`.
+4. **Soma recursiva de 1 a n.** Caso-base `n <= 0`; passo `n + soma(n-1)`.
+5. **Versão iterativa.** Um `for` acumulando; usa memória constante, enquanto a recursiva empilha quadros.
+6. **Endereço de retorno.** Fica no quadro, empilhado por `call` e consumido por `ret`.
+7. **Recursão sem base.** Cada chamada empilha e nunca desempilha; a pilha estoura.
+8. **Perigo do `gets`.** Não conhece o tamanho do buffer; `fgets` limita e termina com `'\0'`.
+9. **Compilar dois arquivos.** `gcc -c main.c`, `gcc -c util.c`, `gcc -o app main.o util.o`.
+10. **Entrar e sair de função.** `call` na chamada e `ret` no retorno.
 
 ## Perguntas-relâmpago
-1. Diferença valor × referência? 2. O que `call` empilha? 3. Quatro partes de um quadro? 4. Por que `gets` é perigoso? 5. Comandos para compilar dois arquivos e ligar?
+
+1. **Por que C é "sempre por valor"?**
+   Porque a função recebe cópias dos argumentos; para alterar o original, é preciso passar o endereço.
+
+2. **O que há em um quadro de pilha?**
+   Argumentos, endereço de retorno, registradores salvos e variáveis locais.
+
+3. **Por que a recursão consome mais memória?**
+   Porque mantém vários quadros ativos ao mesmo tempo, um por chamada.
+
+4. **O que o ligador resolve?**
+   Referências entre objetos e bibliotecas, produzindo um executável com todos os símbolos resolvidos.
+
+5. **Como evitar buffer overflow na leitura?**
+   Usando funções com limite de tamanho, como `fgets(buf, sizeof(buf), stdin)`.

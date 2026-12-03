@@ -1,72 +1,81 @@
 # Unidade 1 — Representação de dados (revisão)
 
-## Ideia central
-Tudo é bit; o **tipo** dá o contexto. Três leituras do mesmo padrão: **sem sinal**, **complemento de dois** e **ponto flutuante**. Como o número de bits é finito, operações podem **estourar** (overflow).
+## Explicando sem pressa
 
-## Bytes, endereços e bases
-- Memória = vetor de **bytes** (8 bits), cada um com um **endereço**.
-- **Palavra** de w bits → espaço de endereços de 0 a \(2^w-1\) (32 bits = 4 GB; 64 bits = 16 EB).
-- Hexadecimal: cada dígito = 4 bits (conversão imediata). `0x` em C.
+Um byte é só um padrão de oito bits. Para extrair significado dele, escolhemos uma **interpretação**. Nesta unidade estudamos três: inteiro sem sinal, inteiro com sinal (complemento de dois) e ponto flutuante. A escolha muda completamente o valor lido — e é por isso que o tipo, em C, faz parte do dado.
 
-## Inteiros
-Sem sinal: \(B2U_w = \sum x_i 2^i\); faixa \(0\) a \(UMax = 2^w-1\).
+A memória é um vetor de bytes, e cada byte tem um endereço. O tamanho da **palavra** da máquina define o alcance dos endereços: com \(w\) bits, existem \(2^w\) endereços. Em 32 bits, 4 GB; em 64 bits, um espaço enorme.
 
-Complemento de dois: o bit mais significativo pesa **negativo**:
-\[ B2T_w = -x_{w-1}2^{w-1} + \sum_{i=0}^{w-2} x_i 2^i \]
-Faixa assimétrica: \(TMin = -2^{w-1}\), \(TMax = 2^{w-1}-1\) (8 bits: −128 a 127). Todos os bits em 1 = −1.
+Hexadecimal é só uma forma compacta de escrever bits: cada dígito vale exatamente quatro bits. Por isso `1010 1111` vira `0xAF` sem cálculo.
 
-**Overflow** é circular (módulo \(2^n\)): `unsigned char 255+1 → 0`; `signed char 127+1 → -128`.
+## Conceitos essenciais
 
-**Signed × unsigned**: na comparação, o signed é convertido para unsigned → `-1 < 0U` é **falso** (−1 vira \(2^{32}-1\)).
+**Inteiros sem sinal.** Todos os bits contribuem positivamente:
 
-## Operadores bit a bit
-`&` (E), `|` (OU), `~` (NÃO), `^` (XOR). Uso típico: **mascaramento**.
-- extrair byte baixo: `x & 0xFF`
-- ligar bit 4: `x | (1u << 4)`
-- desligar: `x & ~0xFFu`
-- inverter bit 0: `x ^ 1u`
+\[
+B2U_w(\vec{x}) = \sum_{i=0}^{w-1} x_i\,2^i
+\]
 
-**Lógicos** `&&`, `||`, `!` retornam 0/1 e fazem **curto-circuito** (`p && *p` é seguro).
+O maior valor é \(2^w-1\), e cada valor tem uma única representação.
 
-## Deslocamentos
-- `x << k` = multiplicar por \(2^k\) (preenche com zeros).
-- `x >> k`: **lógico** (unsigned, zeros) ou **aritmético** (signed, copia o bit de sinal) = dividir por \(2^k\).
-- **Precedência**: `+` antes de `<<`; `1 << 2 + 3` = `1 << 5` = 32. Use parênteses.
+**Complemento de dois.** Para representar negativos, o bit mais significativo passa a ter peso negativo:
 
-## Caracteres e endianness
-`char` = 1 byte; ASCII: `'A'=65`, `'a'=97`, `'0'=48`; string termina em `'\0'`.
-**Little endian**: byte menos significativo primeiro (Intel/ARM). **Big endian**: mais significativo primeiro (redes, algumas IBM). Para `0x01234567`: LE = `67 45 23 01`; BE = `01 23 45 67`.
+\[
+B2T_w(\vec{x}) = -x_{w-1}2^{w-1} + \sum_{i=0}^{w-2} x_i\,2^i
+\]
 
-## IEEE 754
-\(V = (-1)^s \times M \times 2^E\). Campos:
-| Formato | Sinal | Expoente | Fração |
-|---|---|---|---|
-| float | 1 | 8 | 23 |
-| double | 1 | 11 | 52 |
+Uma forma intuitiva de entender: é como um relógio. Em 8 bits, depois de 127 vem −128, porque a contagem "dá a volta". A faixa fica de −128 a 127, assimétrica porque o zero ocupa uma das representações positivas. O padrão de todos os bits em 1 vale −1.
 
-- **Normalizado**: \(E = e - Bias\), Bias = 127 (float) / 1023 (double); mantissa \(M = 1,f\) (**1 implícito**).
-- **Denormalizado** (`exp`=0): \(M = 0,f\), números perto de zero.
-- **Especiais** (`exp`=1): fração 0 → ±∞; fração ≠ 0 → **NaN**.
+**Overflow.** Como o número de bits é finito, o resultado pode não caber. A aritmética é módulo \(2^w\): `unsigned char 255 + 1` vira 0 e `signed char 127 + 1` vira −128.
 
-Exemplo 6,5: \(110{,}1_2 = 1{,}101_2 \times 2^2\) → s=0, e=129, fração `101` + zeros.
+**Signed × unsigned.** Em C, comparar um valor com sinal e outro sem sinal converte o primeiro para unsigned. Por isso `-1 < 0U` é falso: −1 vira \(2^{32}-1\).
 
-Ponto flutuante é **aproximado**: `0.1 + 0.2 != 0.3`; nunca compare com `==`; soma não é associativa.
+**Operadores bit a bit.** `&` mantém só os bits 1 nos dois operandos; `|` mantém os que são 1 em qualquer um; `^` mantém os diferentes; `~` inverte. Máscaras permitem isolar, ligar, desligar ou inverter bits específicos.
 
-## Pegadinhas de prova
-- `UMax` e `TMax` não são o mesmo número.
-- Shift à direita de negativo é **aritmético** (depende do compilador/implementação, mas o esperado é preservar sinal).
-- `~` de `unsigned char` promove para `int` — cuidado com casts.
-- IEEE 754 não representa todos os decimais exatamente.
+**Lógicos × bit a bit.** `&&` e `||` trabalham com a ideia de verdadeiro/falso, devolvem 0 ou 1 e fazem curto-circuito. `&` e `|` operam bit a bit. Não são intercambiáveis.
+
+**Deslocamentos.** `x << k` multiplica por \(2^k\). `x >> k` divide por \(2^k\); em unsigned entra zero, em signed costuma entrar o bit de sinal (deslocamento aritmético). Cuidado com precedência: `1 << 2 + 3` é `1 << 5`, não `(1 << 2) + 3`.
+
+**Caracteres e endianness.** ASCII associa letras a números (`'A'` = 65). Strings são vetores de `char` terminados em `'\0'`. Em objetos de vários bytes, little endian guarda primeiro o byte menos significativo; big endian, o mais significativo.
+
+**IEEE 754.** Um real é \((-1)^s \times M \times 2^E\). O `float` tem 1 bit de sinal, 8 de expoente e 23 de fração; o `double`, 1, 11 e 52. O expoente usa bias 127 (float) ou 1023 (double), e a mantissa normalizada tem um **1 implícito**. Expoente todo zero trata números muito pequenos; todo um representa infinito ou NaN.
+
+Muitos decimais não têm representação binária exata, então `0.1 + 0.2` não é exatamente `0.3`. Nunca compare floats com `==`.
+
+## Erros comuns
+
+- Achar que o bit de sinal "é só um flag": ele tem peso negativo, não é decorativo.
+- Trocar `|` por `||` em máscaras: o resultado deixa de ser bit a bit.
+- Achar que `>>` em negativo sempre entra zero; o esperado é deslocamento aritmético.
+- Comparar floats com `==` e esperar exatidão.
+- Esquecer o bias ao montar o expoente do IEEE 754.
 
 ## O que as questões cobram
 
-- **Q1–Q3:** conversão de bases, negativo em complemento de dois e overflow de `unsigned`.
-- **Q4–Q5:** prever resultados de `&`, `|` e `^`; escrever máscaras para ligar/desligar um bit.
-- **Q6:** explicar a conversão `signed` → `unsigned` em `-1 < 0U`.
-- **Q7:** shifts com e sem sinal (inclusive negativo).
-- **Q8:** ordem dos bytes em little endian.
-- **Q9:** por que `0.1 + 0.2 != 0.3`.
-- **Q10:** campos e bias do IEEE 754.
+1. **Converter 45 para binário e hexadecimal.** `101101` e `0x2D`.
+2. **Representar −6 em 8 bits.** `11111010`, obtido invertendo `00000110` e somando 1.
+3. **Explicar 255 + 1 em `unsigned char`.** A conta é módulo 256; o resultado é 0.
+4. **Calcular máscaras.** `0x6A & 0x0F = 0x0A`, `| = 0x6F`, `^ 0xFF = 0x95`.
+5. **Ligar e desligar o bit 3.** `x |= 1u << 3` liga; `x &= ~(1u << 3)` desliga.
+6. **Por que `-1 < 0U` é falso.** O −1 é convertido para \(2^{32}-1\), que não é menor que zero.
+7. **Calcular shifts.** `1 << 4 = 16`, `0x80 >> 3 = 16`, `-16 >> 2 = -4`.
+8. **Ordem little endian de `0x0A0B0C0D`.** `0D 0C 0B 0A`.
+9. **Por que `0.1 + 0.2 != 0.3`.** Os dois decimais são arredondados; a soma não cai exatamente em 0,3.
+10. **Campos e bias do float.** 8 bits de expoente, 23 de fração, bias 127.
 
 ## Perguntas-relâmpago
-1. −6 em 8 bits? (`11111010`) 2. Por que `-1 < 0U` é falso? 3. `1 << 2 + 3`? (32) 4. Campos e bias do float? 5. Por que `0.1+0.2 != 0.3`?
+
+1. **Por que o complemento de dois é assimétrico?**
+   Porque o zero precisa de uma representação; sobra um valor negativo a mais, \(TMin = -2^{w-1}\).
+
+2. **O que acontece ao somar 1 em 127?**
+   O resultado "dá a volta" e vira −128, porque a aritmética é módulo \(2^8\).
+
+3. **Qual a diferença entre `&` e `&&`?**
+   `&` compara bit a bit; `&&` interpreta os valores como verdadeiro/falso e faz curto-circuito.
+
+4. **Como o IEEE 754 guarda o 1 da mantissa?**
+   Ele é implícito em números normalizados; a fração guarda só os bits depois da vírgula.
+
+5. **Por que comparar floats com tolerância?**
+   Porque a representação é aproximada; pequenas diferenças de arredondamento são normais.
