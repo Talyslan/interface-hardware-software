@@ -1,0 +1,141 @@
+/* ---------- Base ---------- */
+:root {
+  --hero-1: #0b3d4a;
+  --hero-2: #0f766e;
+  --hero-3: #155e75;
+  --card-border: rgba(0, 0, 0, .08);
+}
+
+[data-md-color-scheme="slate"] {
+  --hero-1: #062a33;
+  --hero-2: #0f4f4a;
+  --hero-3: #0b3a4a;
+  --card-border: rgba(255, 255, 255, .10);
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.md-typeset {
+  font-size: .78rem;
+  line-height: 1.75;
+}
+
+.md-typeset h1 {
+  font-weight: 800;
+  letter-spacing: -.015em;
+}
+
+.md-typeset h2 {
+  font-weight: 700;
+  margin-top: 2.2em;
+}
+
+.md-typeset table:not([class]) {
+  font-size: .72rem;
+}
+
+.md-typeset table:not([class]) th {
+  white-space: nowrap;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  margin: 0 0 2rem;
+  padding: 2.4rem 1.6rem;
+  border-radius: 1rem;
+  color: #fff;
+  background:
+    radial-gradient(1200px 400px at 10% -20%, rgba(255, 255, 255, .18), transparent 60%),
+    linear-gradient(135deg, var(--hero-1), var(--hero-2) 55%, var(--hero-3));
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, .55);
+}
+
+.hero h1 {
+  margin: 0 0 .4rem;
+  font-size: 1.9rem;
+  line-height: 1.15;
+  color: #fff;
+}
+
+.hero p {
+  margin: 0;
+  max-width: 44rem;
+  color: rgba(255, 255, 255, .88);
+  font-size: .82rem;
+}
+
+.hero .md-button {
+  margin: .9rem .5rem 0 0;
+}
+
+.hero .md-button--primary {
+  color: #0b3d4a;
+  background: #fff;
+  border-color: #fff;
+}
+
+.hero .md-button:not(.md-button--primary) {
+  color: #fff;
+  border-color: rgba(255, 255, 255, .55);
+}
+
+.hero .md-button:not(.md-button--primary):hover {
+  background: rgba(255, 255, 255, .12);
+  border-color: #fff;
+}
+
+/* ---------- Cards ---------- */
+.md-typeset .grid.cards > ul > li {
+  border-radius: .8rem;
+  border: 1px solid var(--card-border);
+  padding: 1rem 1.1rem;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.md-typeset .grid.cards > ul > li:hover {
+  transform: translateY(-2px);
+  border-color: var(--md-primary-fg-color);
+  box-shadow: 0 14px 28px -18px rgba(0, 0, 0, .35);
+}
+
+.md-typeset .grid.cards > ul > li > hr {
+  margin: .55rem 0;
+}
+
+/* ---------- Ajustes mobile ---------- */
+@media screen and (max-width: 44.9375em) {
+  .hero {
+    padding: 1.6rem 1.1rem;
+    border-radius: .8rem;
+  }
+  .hero h1 {
+    font-size: 1.45rem;
+  }
+  .md-typeset {
+    font-size: .74rem;
+    line-height: 1.7;
+  }
+  .md-typeset table:not([class]) {
+    font-size: .68rem;
+  }
+}
+
+/* ---------- Mermaid ---------- */
+.mermaid {
+  text-align: center;
+  margin: 1.2rem 0;
+}
+
+/* ---------- Fórmulas longas no celular ---------- */
+.md-typeset mjx-container[jax="CHTML"][display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: .25rem;
+}
+
+.md-typeset mjx-container {
+  max-width: 100%;
+}

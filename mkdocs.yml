@@ -1,0 +1,119 @@
+site_name: Interface Hardware/Software
+site_description: Material de estudo de Linguagem de Programação (IFAL) — do bit ao código, com C.
+site_url: https://talyslan.github.io/review-interface-hardware-software/
+repo_url: https://github.com/Talyslan/review-interface-hardware-software
+repo_name: Talyslan/review-interface-hardware-software
+docs_dir: docs
+site_dir: site
+use_directory_urls: true
+
+theme:
+  name: material
+  language: pt-BR
+  font: false
+  icon:
+    logo: material/chip
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Modo escuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
+  features:
+    - navigation.tracking
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - toc.follow
+    - content.code.copy
+    - content.tabs.link
+
+nav:
+  - Início: index.md
+  - Unidades:
+      - "Unidade 0 — Introdução": unidades/unidade-0-introducao.md
+      - "Unidade 1 — Representação de dados": unidades/unidade-1-representacao.md
+      - "Unidade 2 — C: fundamentos": unidades/unidade-2-c-fundamentos.md
+      - "Unidade 3 — Estruturas de controle": unidades/unidade-3-controle.md
+      - "Unidade 4 — Modularização e a pilha": unidades/unidade-4-modularizacao-pilha.md
+      - "Unidade 5 — Ponteiros e arrays": unidades/unidade-5-ponteiros-arrays.md
+      - "Unidade 6 — Escopo e tempo de vida": unidades/unidade-6-escopo-tempo-vida.md
+      - "Unidade 7 — Tipos definidos pelo usuário": unidades/unidade-7-tipos-usuario.md
+      - "Unidade 8 — SO e hierarquia de memória": unidades/unidade-8-so-memoria.md
+      - "Unidade 9 — Otimização de desempenho": unidades/unidade-9-otimizacao.md
+  - Apêndices:
+      - "A — Arquitetura de processador (Y86)": unidades/apendice-a-y86.md
+      - "B — Python e C": unidades/apendice-b-python-c.md
+  - Revisão:
+      - revisao/index.md
+      - "Unidade 0": revisao/u0-introducao.md
+      - "Unidade 1": revisao/u1-representacao.md
+      - "Unidade 2": revisao/u2-c-fundamentos.md
+      - "Unidade 3": revisao/u3-controle.md
+      - "Unidade 4": revisao/u4-modularizacao-pilha.md
+      - "Unidade 5": revisao/u5-ponteiros-arrays.md
+      - "Unidade 6": revisao/u6-escopo-tempo-vida.md
+      - "Unidade 7": revisao/u7-tipos-usuario.md
+      - "Unidade 8": revisao/u8-so-memoria.md
+      - "Unidade 9": revisao/u9-otimizacao.md
+      - "Apêndice A": revisao/apendice-a-y86.md
+      - "Apêndice B": revisao/apendice-b-python-c.md
+  - Consulta:
+      - Glossário: unidades/glossario.md
+      - Referências: unidades/referencias.md
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js
+  - javascripts/mermaid-init.js
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - tables
+  - admonition
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - toc:
+      permalink: true
+
+plugins:
+  - search:
+      lang: pt
+
+extra:
+  social:
+    - icon: fontawesome/solid/globe
+      link: https://leofernandesmo.github.io/hwsw-material/
+      name: Material original
+  generator: false
+
+copyright: Conteúdo original de Leo Fernandes (IFAL) · versão de estudo gerada a partir do site oficial

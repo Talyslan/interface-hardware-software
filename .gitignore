@@ -1,0 +1,15 @@
+site/
+.cache/
+__pycache__/
+*.pyc
+.DS_Store
+
+# artefatos de build
+*.zip
+
+# material original mantido apenas localmente
+/unidades/
+/estudo/
+/MATERIAL-COMPLETO.md
+/PROMPT-DE-ESTUDO.md
+/INDICE.md
