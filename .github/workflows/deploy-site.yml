@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - "docs/**"
-      - "unidades/**"
+      - "conteudo/**"
       - "resumos/**"
       - "tools/**"
       - "mkdocs.yml"
