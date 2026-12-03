@@ -32,4 +32,4 @@ Este site é uma **readaptação de estudo** do material do **Prof. Leo Fernande
 
 ## Como citar esta edição
 
-> FERNANDES, Leo. *Interface Hardware/Software* (material original). IFAL, Campus Maceió. Readaptação e exercícios resolvidos por Talyslan. Disponível em: <https://talyslan.github.io/review-interface-hardware-software/>.
+> FERNANDES, Leo. *Interface Hardware/Software* (material original). IFAL, Campus Maceió. Readaptação e exercícios resolvidos por Talyslan. Disponível em: <https://talyslan.github.io/interface-hardware-software/>.

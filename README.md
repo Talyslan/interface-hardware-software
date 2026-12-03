@@ -2,7 +2,7 @@
 
 Site de estudo da disciplina **Linguagem de Programação (LNPG)** do IFAL, Campus Maceió: do bit ao código, passando por C, memória, pilha e otimização. O material cobre as unidades 0 a 9 e os apêndices A e B, com exercícios resolvidos e resumos de revisão.
 
-**Site:** https://talyslan.github.io/review-interface-hardware-software/
+**Site:** https://talyslan.github.io/interface-hardware-software/
 
 ## Sobre
 
@@ -71,4 +71,4 @@ mkdocs.yml          configuração do site
 - **Readaptação, exercícios resolvidos e site:** [Talyslan](https://github.com/Talyslan).
 - **Referência acadêmica:** Bryant & O'Hallaron, *Computer Systems: A Programmer's Perspective* (CSAPP); apoio em Backes, Monteiro e Sebesta.
 
-Consulte a página [Créditos](https://talyslan.github.io/review-interface-hardware-software/creditos/) para detalhes.
+Consulte a página [Créditos](https://talyslan.github.io/interface-hardware-software/creditos/) para detalhes.

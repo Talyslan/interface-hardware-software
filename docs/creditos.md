@@ -22,7 +22,7 @@ Todos os conceitos, a sequência didática e a base do conteúdo derivam desse t
 
 ## Uso
 
-Material de apoio aos estudos. Se você é o autor original e deseja ajustes de atribuição, correção ou remoção, abra uma issue no [repositório](https://github.com/Talyslan/review-interface-hardware-software) — o conteúdo será prontamente atualizado.
+Material de apoio aos estudos. Se você é o autor original e deseja ajustes de atribuição, correção ou remoção, abra uma issue no [repositório](https://github.com/Talyslan/interface-hardware-software) — o conteúdo será prontamente atualizado.
 
 !!! quote "Resumo dos créditos"
     **Conteúdo original:** Leo Fernandes (IFAL) · **Readaptação e exercícios resolvidos:** Talyslan · **Referência acadêmica:** Bryant & O'Hallaron (CSAPP), Backes, Monteiro e Sebesta.

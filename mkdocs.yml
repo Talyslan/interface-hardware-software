@@ -1,8 +1,8 @@
 site_name: Interface Hardware/Software
 site_description: Material de estudo de Linguagem de Programação (IFAL) — do bit ao código, com C.
-site_url: https://talyslan.github.io/review-interface-hardware-software/
-repo_url: https://github.com/Talyslan/review-interface-hardware-software
-repo_name: Talyslan/review-interface-hardware-software
+site_url: https://talyslan.github.io/interface-hardware-software/
+repo_url: https://github.com/Talyslan/interface-hardware-software
+repo_name: Talyslan/interface-hardware-software
 docs_dir: docs
 site_dir: site
 use_directory_urls: true
