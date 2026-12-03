@@ -69,5 +69,15 @@ scanf("%d", &idade);
 - Python é dinamicamente tipada, mas **fortemente** tipada.
 - Divisão inteira em C é a fonte clássica de médias erradas.
 
+## O que as questões cobram
+
+- **Q1:** o que é execução híbrida (bytecode + VM).
+- **Q2–Q3:** separar tipagem dinâmica/estática de forte/fraca.
+- **Q4–Q5:** divisão inteira e overflow de inteiros em C.
+- **Q6:** ler nome/idade nas duas linguagens (com `&` e limite de buffer).
+- **Q7–Q8:** crescer coleção e acessar índice inválido.
+- **Q9:** quem gerencia memória em cada linguagem.
+- **Q10:** escolher linguagem por cenário, justificando o trade-off.
+
 ## Perguntas-relâmpago
 1. O que significa híbrido? 2. Dinâmica × estática? 3. Forte × fraca? 4. Por que `7/2` difere? 5. Quem libera memória em cada uma?

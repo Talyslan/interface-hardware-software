@@ -68,5 +68,16 @@ Percorrer matriz por linhas (stride-1) em vez de colunas pode ser várias vezes 
 - Unrolling e múltiplos acumuladores não mudam o resultado, só a ordem das operações — cuidado com ponto flutuante (não associativo).
 - Ganho de ILP não é linear.
 
+## O que as questões cobram
+
+- **Q1:** efeito prático de `-O0` × `-O2`.
+- **Q2:** aliasing impedindo a troca de `f` por `g`.
+- **Q3–Q4:** identificar O(n²) e aplicar code motion.
+- **Q5:** por que acumular em registrador é mais rápido.
+- **Q6:** medir/profiler e Lei de Amdahl.
+- **Q7–Q8:** loop unrolling e múltiplos acumuladores (ILP).
+- **Q9:** localidade como otimização.
+- **Q10:** quando otimizar prejudica legibilidade/manutenção.
+
 ## Perguntas-relâmpago
 1. Por que `twiddle1` ≠ `twiddle2`? 2. O que é CPE? 3. Por que `lower1` é O(n²)? 4. O que é code motion? 5. Como dois acumuladores aceleram?

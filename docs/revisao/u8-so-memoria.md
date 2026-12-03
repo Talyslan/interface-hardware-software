@@ -47,5 +47,14 @@ Camada entre aplicação e hardware; abstrações: **processo**, **memória virt
 - Page fault não é erro fatal: o SO traz a página do disco.
 - Memória virtual não é "memória no disco"; é a **ilusão** de espaço contínuo.
 
+## O que as questões cobram
+
+- **Q1–Q3:** justificar a hierarquia, dar exemplos de localidade e definir hit/miss.
+- **Q4–Q5:** explicar stride-1 × stride-N e por que a ordem dos laços muda o tempo.
+- **Q6:** ordenar os níveis de cache por velocidade.
+- **Q7:** página e page fault.
+- **Q8–Q9:** os três papéis da memória virtual e como ela protege processos.
+- **Q10:** relacionar processo, memória virtual e arquivo.
+
 ## Perguntas-relâmpago
 1. Localidade temporal × espacial? 2. Hit × miss? 3. Por que por linhas é mais rápido? 4. Três papéis da memória virtual? 5. O que é page fault?

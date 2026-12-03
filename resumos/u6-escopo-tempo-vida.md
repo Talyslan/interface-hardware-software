@@ -67,5 +67,14 @@ O ponteiro do `malloc` é usado como array (`v[i]`).
 - `malloc` não zera memória; `calloc` zera.
 - Escopo ≠ tempo de vida: uma global pode não ser visível em outro arquivo sem `extern`.
 
+## O que as questões cobram
+
+- **Q1–Q3:** distinguir escopo de tempo de vida, prever sombreamento e justificar evitar globais.
+- **Q4:** efeito de `static` numa local.
+- **Q5:** mapear local/global/`malloc` para pilha, dados estáticos e heap.
+- **Q6:** alocar vetor dinâmico e liberar.
+- **Q7–Q9:** vazamento, retorno `void *` e teste de `NULL`.
+- **Q10:** por que pilha e heap crescem em sentidos opostos.
+
 ## Perguntas-relâmpago
 1. Escopo × tempo de vida? 2. O que `static int n` faz numa função? 3. Onde vivem locais, globais e `malloc`? 4. O que é vazamento? 5. `malloc` × `calloc`?

@@ -68,5 +68,14 @@ Erro "referência não resolvida" = o ligador não achou a definição.
 - `call` empilha o endereço de retorno, não os argumentos.
 - Recursão sem caso-base não "trava": estoura a pilha.
 
+## O que as questões cobram
+
+- **Q1–Q3:** escrever funções, explicar valor × referência e fazer `troca` com ponteiros.
+- **Q4–Q5:** recursão com caso-base e comparação com a versão iterativa (memória).
+- **Q6–Q7:** endereço de retorno e por que recursão sem base estoura a pilha.
+- **Q8:** perigo do `gets` e reescrita com `fgets`.
+- **Q9:** compilação separada e ligação (`gcc -c` + `gcc -o`).
+- **Q10:** Reconhecer `call`/`ret` no `objdump`.
+
 ## Perguntas-relâmpago
 1. Diferença valor × referência? 2. O que `call` empilha? 3. Quatro partes de um quadro? 4. Por que `gets` é perigoso? 5. Comandos para compilar dois arquivos e ligar?

@@ -75,5 +75,15 @@ struct S1 { int i; char c; int j; };
 - `typedef` não cria tipo distinto para o compilador (não há checagem extra).
 - `sizeof` de struct com padding surpreende; calcule offsets, não só a soma.
 
+## O que as questões cobram
+
+- **Q1 e Q7:** criar structs, ler arrays de structs e calcular (distância/média).
+- **Q2 e Q9:** `.` × `->` e por que o operador seta existe.
+- **Q3–Q4:** struct × union na memória e `sizeof` de uma union.
+- **Q5:** valores de um `enum`.
+- **Q6:** reescrever com `typedef`.
+- **Q8:** structs aninhadas.
+- **Q10:** calcular `sizeof` com **padding**.
+
 ## Perguntas-relâmpago
 1. `struct` × `union` na memória? 2. `p->x` equivale a? 3. Valor de `TER` no enum? 4. `sizeof(struct S1)`? (12) 5. Como reduzir padding?

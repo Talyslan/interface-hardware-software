@@ -60,5 +60,16 @@ Laço = `cmp` + salto **para trás**. É o mesmo padrão que o `objdump` mostra.
 - `do-while` sempre executa ao menos uma vez (bom para menus).
 - Ternário não substitui `if` com efeitos colaterais complexos.
 
+## O que as questões cobram
+
+- **Q1–Q2:** laços simples e conversão `for` ↔ `while`.
+- **Q3–Q4:** `%` para par/ímpar e ternário para máximo.
+- **Q5:** por que `if (x = 5)` é sempre verdadeiro.
+- **Q6:** `switch` com `break` e `default`.
+- **Q7:** diferença `while` × `do`-`while` e caso de uso.
+- **Q8:** prever a saída com `continue`.
+- **Q9:** laços aninhados (matriz/tabuada).
+- **Q10:** reconhecer `cmp` + salto condicional no `objdump`.
+
 ## Perguntas-relâmpago
 1. Por que `if (x = 5)` é sempre verdadeiro? 2. Diferença `while` × `do-while`? 3. O que imprime o laço com `continue` para pares de 1 a 6? (1 3 5) 4. Quais flags existem? 5. Que par de instruções traduz um `if`? (`cmp` + salto condicional)

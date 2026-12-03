@@ -64,5 +64,15 @@ No x86-64: `movl (%rdx,%rcx,4), %eax` calcula base + 4·i — os fatores de esca
 - `v[i]` não checa limites; o programador é responsável.
 - `NULL` é endereço inválido por convenção, não "vazio".
 
+## O que as questões cobram
+
+- **Q1 e Q8:** percorrer/altear vetores (maior elemento e função `dobra`).
+- **Q2–Q3:** justificar `v[i] ≡ *(v+i)` e calcular aritmética de ponteiros.
+- **Q4:** matrizes com laços aninhados (soma por linha).
+- **Q5–Q6:** strings: contar sem `strlen` e inverter.
+- **Q7:** consequências de acessar fora dos limites.
+- **Q9:** endereço de `v[3]` a partir da base.
+- **Q10:** decodificar `movl (%rdx,%rcx,4), %eax`.
+
 ## Perguntas-relâmpago
 1. Por que `v[i] ≡ *(v+i)`? 2. `int *p` em 1000; `p+3`? (1012) 3. E `double *p`? (1024) 4. Como copiar strings? (`strcpy`) 5. O que `movl (%rdx,%rcx,4)` calcula?

@@ -46,5 +46,17 @@ Ex.: α = 0,6 e k = 3 → S ≈ 1,67×.
 - O gargalo de von Neumann é a **conexão** CPU–memória, não a CPU.
 - Acelerar parte pequena do sistema rende pouco (Amdahl).
 
+## O que as questões cobram
+
+As 10 questões giram em torno de:
+- **Q1:** ordem das fases de tradução, ferramenta e produto de cada uma.
+- **Q2:** dar um exemplo **próprio** de "bits + contexto" (não repetir o do texto).
+- **Q3:** papel do PC e o que um `Jump` faz com ele.
+- **Q4–Q5:** justificar a hierarquia, definir localidade e citar as três abstrações do SO.
+- **Q6:** ler o assembly de `gcc -S` e achar a chamada de `printf`/`puts`.
+- **Q7–Q8:** comparar compilação, interpretação e híbridos; explicar von Neumann.
+- **Q9:** critérios de Sebesta com um trade-off concreto.
+- **Q10:** aplicar Amdahl (α = 0,5 e k = 4 → 1,6×).
+
 ## Perguntas-relâmpago
 1. Quatro fases + ferramentas + arquivos? 2. Diferença compilação/interpretação/híbrido? 3. O que o PC faz após um `Jump`? 4. Três abstrações do SO? 5. Por que von Neumann favorece linguagens imperativas?

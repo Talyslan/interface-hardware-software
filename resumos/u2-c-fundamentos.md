@@ -47,5 +47,15 @@ Três níveis do mesmo programa: C → assembly (`addl ...`) → bytes (`03 45 f
 - `=` dentro de `if` é erro silencioso.
 - `sizeof`/tipos variam por arquitetura (os tamanhos da tabela são típicos).
 
+## O que as questões cobram
+
+- **Q1 e Q10:** escrever programas completos com `scanf`/`printf` (soma e IMC).
+- **Q2–Q4:** const × variável, lixo de memória e validade de identificadores.
+- **Q5:** comportamento de especificador de formato incompatível (`%d` com `float`).
+- **Q6:** divisão inteira × real (`5/2` e `5/2.0`).
+- **Q7:** pré × pós-incremento.
+- **Q8:** condição de faixa (`0 <= x <= 100` não funciona como parece).
+- **Q9:** `=` dentro de `if`.
+
 ## Perguntas-relâmpago
 1. `int x = 5/2;` e `float f = 5/2.0;`? (2 e 2.5) 2. Por que inicializar variáveis? 3. `x=10; y=x++;` → ? (y=10, x=11) 4. Expressão para 0 ≤ x ≤ 100? (`x >= 0 && x <= 100`) 5. O que `gcc -S` produz?

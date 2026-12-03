@@ -58,5 +58,15 @@ Ponto flutuante é **aproximado**: `0.1 + 0.2 != 0.3`; nunca compare com `==`; s
 - `~` de `unsigned char` promove para `int` — cuidado com casts.
 - IEEE 754 não representa todos os decimais exatamente.
 
+## O que as questões cobram
+
+- **Q1–Q3:** conversão de bases, negativo em complemento de dois e overflow de `unsigned`.
+- **Q4–Q5:** prever resultados de `&`, `|` e `^`; escrever máscaras para ligar/desligar um bit.
+- **Q6:** explicar a conversão `signed` → `unsigned` em `-1 < 0U`.
+- **Q7:** shifts com e sem sinal (inclusive negativo).
+- **Q8:** ordem dos bytes em little endian.
+- **Q9:** por que `0.1 + 0.2 != 0.3`.
+- **Q10:** campos e bias do IEEE 754.
+
 ## Perguntas-relâmpago
 1. −6 em 8 bits? (`11111010`) 2. Por que `-1 < 0U` é falso? 3. `1 << 2 + 3`? (32) 4. Campos e bias do float? 5. Por que `0.1+0.2 != 0.3`?

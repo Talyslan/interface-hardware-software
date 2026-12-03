@@ -49,5 +49,15 @@ Linha de montagem: estágios independentes, várias instruções em andamento ao
 - `%rsp` é usado por `pushq`/`popq`, `call`/`ret`.
 - Flags são ajustadas por operações aritméticas e por `cmp`, não por `mov`.
 
+## O que as questões cobram
+
+- **Q1:** listar os cinco componentes do estado visível.
+- **Q2:** por que `movq` foi dividido em quatro instruções.
+- **Q3–Q4:** as seis etapas e um traço de execução (`addq`).
+- **Q5–Q6:** ISA × microarquitetura e o desperdício do SEQ.
+- **Q7–Q8:** pipelining (vazão) e hazards.
+- **Q9:** instruções que usam `%rsp`.
+- **Q10:** vantagem de uma ISA didática.
+
 ## Perguntas-relâmpago
 1. ISA × microarquitetura? 2. Cinco componentes do estado? 3. Seis etapas? 4. Por que SEQ desperdiça? 5. O que é hazard?
